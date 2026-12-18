@@ -641,34 +641,52 @@
       }
     ];
 
-    // Guided Plain-English Tour Stops (15 crystal-clear stops with curated single-sweep gimbal pans!)
+    // Guided Plain-English Tour Stops (19 continuous stops: Whole Building -> Walk Parking -> Lift & Climb Stairs -> Duplex 1 All Rooms -> Climb Inside Stairs -> 2nd Floor Rooms -> Exit 2nd Floor -> Climb to 3rd Floor & Enter Duplex 2 Main Door -> Terrace!)
     const WALK_SPOTS = [
       {
+        icon: "🏠", group: "Outside", isOrbit: true,
+        label: "Full 30×60 Twin Duplex Building",
+        floor: "Outside View • 40 ft East Road",
+        story: "Two 100% identical 4BHK duplex homes stacked on our 30×60 East-facing plot—covered 4-car parking below, 4-person lift, and shared solar terrace on top.",
+        transitLabel: "🏠 Full 30×60 Twin Duplex Overview",
+        layer: 6, pos: [24.2, 5.8, 0.0], yaw: 0.62, pitch: 0.30, roomId: "stilt",
+        orbitPan: { yawFrom: 0.90, yawTo: 0.24, pitchFrom: 0.34, pitchTo: 0.26, dist: 102, target: [2, 23, 0], dwell: 5.0 }
+      },
+      {
         icon: "🚗", group: "Parking",
-        label: "Ground Parking (4 Cars)",
+        label: "Ground Parking Entrance (4 Cars)",
         floor: "Ground Level (Stilt)",
-        story: "Drive straight in from the 40 ft East road. Fits 4 full-size cars (2 each) + bikes + EV charging, with the lift & stairs at the back.",
-        transitLabel: "🚗 Ground Level • Covered 4-Car Parking",
-        layer: 1, pos: [24.2, 5.8, 0.0], yaw: Math.PI, pitch: -0.04, roomId: "stilt",
-        pan: { yawFrom: 2.76, yawTo: 3.48, pitchFrom: -0.04, pitchTo: -0.04, dwell: 4.6 }
+        story: "Drive straight in from the 40 ft East road. Fits 4 full-size cars (2 each) + bikes + EV charging, with a clear center walkway straight to the Lift Lobby.",
+        transitLabel: "🚗 Entering Ground Parking (Stilt)…",
+        layer: 1, pos: [24.2, 5.8, 1.4], yaw: Math.PI, pitch: -0.04, roomId: "stilt",
+        pan: { yawFrom: 2.82, yawTo: 3.44, pitchFrom: -0.04, pitchTo: -0.04, dwell: 3.6 }
+      },
+      {
+        icon: "🛗", group: "Parking",
+        label: "Stilt Lift Lobby & Ground Stairs",
+        floor: "Ground Level • Lift & Common Stairs",
+        story: "Walk past the parked cars into the enclosed Lift Lobby—brushed-stainless 4-person lift with call buttons right next to the solid granite common staircase.",
+        transitLabel: "🛗 Ground Lift & Stair Lobby",
+        layer: 1, pos: [-17.4, 6.2, -8.4], yaw: Math.PI, pitch: -0.02, roomId: "stilt",
+        pan: { yawFrom: 3.12, yawTo: 2.15, pitchFrom: -0.02, pitchTo: -0.03, dwell: 4.0 }
       },
       {
         icon: "🚪", group: "Lower Floor",
-        label: "Lift Lobby & Main Teak Door",
-        floor: "1st Floor • Main Entrance",
-        story: "Step out of the 4-person lift right to your grand double teakwood front door, with brass handles and warm entryway lights.",
-        transitLabel: "⬆️ Taking Lift Up to 1st Floor…",
+        label: "1st Floor Lift Lobby & Main Door",
+        floor: "1st Floor • Duplex 1 Main Entrance",
+        story: "Climb the granite common stairs (or take the 4-person lift) right to Duplex 1's grand double teakwood front door with warm lights.",
+        transitLabel: "🪜 Going Up to 1st Floor Lift Lobby…",
         layer: 2, pos: [-18.2, 15.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "a_entrance",
-        pan: { yawFrom: 0.42, yawTo: -0.04, pitchFrom: -0.03, pitchTo: -0.02, dwell: 4.5 }
+        pan: { yawFrom: 0.42, yawTo: -0.04, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
       },
       {
         icon: "✨", group: "Lower Floor",
         label: "Open Foyer & 20 ft High Ceiling",
         floor: "1st Floor • Entry Hall",
-        story: "Walk inside to an open 33-foot sunlit view—soaring 20 ft double-height ceiling with chandelier overhead and zero stairs blocking the door.",
-        transitLabel: "✨ Entering Main Hall…",
+        story: "Walk through the main door to a wide 33-foot sunlit view—soaring 20 ft double-height ceiling with chandelier overhead and zero stairs blocking the entry.",
+        transitLabel: "✨ Entering Duplex 1 Foyer…",
         layer: 2, pos: [-7.5, 15.8, -7.8], yaw: 0.12, pitch: 0.08, roomId: "a_entrance",
-        pan: { yawFrom: -0.08, yawTo: 0.22, pitchFrom: 0.22, pitchTo: -0.02, dwell: 4.6 }
+        pan: { yawFrom: -0.08, yawTo: 0.22, pitchFrom: 0.22, pitchTo: -0.02, dwell: 4.2 }
       },
       {
         icon: "🛋️", group: "Lower Floor",
@@ -677,25 +695,25 @@
         story: "Bright, spacious Living Room with L-shaped sofa, wall TV console, ceiling fan, and wide open sliding glass doors to the front balcony.",
         transitLabel: "🛋️ Grand East Living Room",
         layer: 2, pos: [7.6, 15.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "a_living",
-        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 5.0 }
+        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 4.5 }
       },
       {
         icon: "🌅", group: "Lower Floor",
         label: "East Front Balcony (Morning Sun)",
         floor: "1st Floor • 4 ft Wide Balcony",
         story: "Step outside onto your 4 ft wide wood-deck balcony facing the 40 ft East road—perfect for morning chai in fresh sunrise light!",
-        transitLabel: "🌅 Stepping onto East Balcony…",
+        transitLabel: "🌅 East Front Balcony",
         layer: 2, pos: [23.6, 15.8, 1.2], yaw: 0.0, pitch: -0.04, roomId: "a_living",
-        pan: { yawFrom: -0.52, yawTo: 0.52, pitchFrom: -0.04, pitchTo: -0.04, dwell: 4.5 }
+        pan: { yawFrom: -0.48, yawTo: 0.48, pitchFrom: -0.04, pitchTo: -0.04, dwell: 3.8 }
       },
       {
         icon: "🪔", group: "Lower Floor",
         label: "North-East Pooja Room",
         floor: "1st Floor • NE Corner",
         story: "Peaceful, dedicated North-East Pooja mandir alcove bathed in East morning light, with no bathroom above it (100% Vastu).",
-        transitLabel: "🪔 North-East Pooja Room (100% Vastu)",
+        transitLabel: "🪔 North-East Pooja Room",
         layer: 2, pos: [12.5, 15.8, -8.2], yaw: -0.04, pitch: -0.03, roomId: "a_living",
-        pan: { yawFrom: -0.26, yawTo: 0.16, pitchFrom: -0.02, pitchTo: -0.04, dwell: 4.3 }
+        pan: { yawFrom: -0.24, yawTo: 0.14, pitchFrom: -0.02, pitchTo: -0.04, dwell: 3.8 }
       },
       {
         icon: "🍽️", group: "Lower Floor",
@@ -704,16 +722,16 @@
         story: "6-seater dining area positioned cleanly off the entrance path right next to the open kitchen breakfast bar and discreet under-stair guest toilet.",
         transitLabel: "🍽️ Dining Area & Breakfast Bar",
         layer: 2, pos: [1.0, 15.8, -5.2], yaw: 1.48, pitch: -0.07, roomId: "a_kitchen",
-        pan: { yawFrom: 1.06, yawTo: 1.96, pitchFrom: -0.07, pitchTo: -0.07, dwell: 4.8 }
+        pan: { yawFrom: 1.06, yawTo: 1.96, pitchFrom: -0.07, pitchTo: -0.07, dwell: 4.2 }
       },
       {
         icon: "🍳", group: "Lower Floor",
         label: "Big Family Kitchen (11.5 × 8.7 ft)",
         floor: "1st Floor • South-East Corner",
         story: "Spacious ~100 sq ft open kitchen with a wide 6.9 ft floor so 2–3 people can cook together, big 6 ft window, chimney, tall pantry & fridge.",
-        transitLabel: "🍳 Big Family Kitchen (11.5 × 8.7 ft)",
+        transitLabel: "🍳 Big Family Kitchen",
         layer: 2, pos: [-0.8, 15.8, 4.4], yaw: 0.56, pitch: -0.08, roomId: "a_kitchen",
-        pan: { yawFrom: -0.06, yawTo: 1.24, pitchFrom: -0.07, pitchTo: -0.09, dwell: 5.0 }
+        pan: { yawFrom: -0.06, yawTo: 1.24, pitchFrom: -0.07, pitchTo: -0.09, dwell: 4.5 }
       },
       {
         icon: "🛏️", group: "Lower Floor",
@@ -722,16 +740,16 @@
         story: "Zero stairs for parents! King bed, wall TV, 3-door modular wardrobe, South window, and senior-friendly private attached bathroom.",
         transitLabel: "🛏️ 1st Floor • Parents Bedroom + Bath",
         layer: 2, pos: [-15.2, 15.8, 0.8], yaw: 2.55, pitch: -0.06, roomId: "a_guest",
-        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
+        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 4.5 }
       },
       {
         icon: "🪴", group: "Upper Floor",
-        label: "Upstairs Family Lounge & Balcony View",
-        floor: "2nd Floor • Top of Stairs",
-        story: "Climb the wooden duplex stairs to a cozy family hangout lounge looking right down over the glass railing into the 20 ft entrance hall.",
-        transitLabel: "🪜 Going Upstairs to 2nd Floor…",
+        label: "Upstairs Family Lounge & Atrium View",
+        floor: "2nd Floor • Top of Inside Stairs",
+        story: "Climb the wooden internal duplex stairs to a cozy upstairs family lounge looking right down over the glass railing into the 20 ft entrance hall.",
+        transitLabel: "🪜 Climbing Wooden Stairs to 2nd Floor…",
         layer: 3, pos: [0.2, 25.8, 2.8], yaw: -1.57, pitch: -0.12, roomId: "a_master",
-        pan: { yawFrom: -2.02, yawTo: -1.12, pitchFrom: -0.17, pitchTo: -0.06, dwell: 4.8 }
+        pan: { yawFrom: -2.02, yawTo: -1.12, pitchFrom: -0.17, pitchTo: -0.06, dwell: 4.2 }
       },
       {
         icon: "🛏️", group: "Upper Floor",
@@ -740,7 +758,7 @@
         story: "Spacious South-West Master Suite with King bed flush against the wall, 3-door floor-to-ceiling wardrobe, TV, and private attached bathroom.",
         transitLabel: "🛏️ 2nd Floor • Master Bedroom 1",
         layer: 3, pos: [-15.2, 25.8, 0.8], yaw: 2.55, pitch: -0.06, roomId: "a_master",
-        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
+        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 4.4 }
       },
       {
         icon: "🛏️", group: "Upper Floor",
@@ -749,7 +767,7 @@
         story: "Equally spacious East-facing Master Suite with King bed, 3-door wardrobe, TV, private attached bathroom, and direct balcony access.",
         transitLabel: "🛏️ 2nd Floor • Master Bedroom 2",
         layer: 3, pos: [9.6, 25.8, 3.2], yaw: 0.42, pitch: -0.06, roomId: "a_master",
-        pan: { yawFrom: -0.14, yawTo: 0.92, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
+        pan: { yawFrom: -0.14, yawTo: 0.92, pitchFrom: -0.05, pitchTo: -0.07, dwell: 4.4 }
       },
       {
         icon: "📚", group: "Upper Floor",
@@ -758,35 +776,80 @@
         story: "Complete 4th bedroom with full bed, study desk under the bright North window, 2-door wardrobe, balcony access, and private attached bath.",
         transitLabel: "📚 2nd Floor • 4th Bedroom + Bath",
         layer: 3, pos: [10.4, 25.8, -3.4], yaw: -0.48, pitch: -0.06, roomId: "a_master",
-        pan: { yawFrom: -0.96, yawTo: -0.04, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
+        pan: { yawFrom: -0.96, yawTo: -0.04, pitchFrom: -0.05, pitchTo: -0.07, dwell: 4.4 }
+      },
+      {
+        icon: "🚪", group: "Upper Floor",
+        label: "2nd Floor Exit Door → Lift Lobby",
+        floor: "2nd Floor • Common Lift & Stairs",
+        story: "Step right out of the 2nd floor secondary exit door back into the common Lift & Stair Lobby—easy lift access or walk straight up to the 2nd duplex!",
+        transitLabel: "🚪 Stepping Out of 2nd Floor into Lift Lobby…",
+        layer: 3, pos: [-17.6, 25.8, -8.4], yaw: Math.PI, pitch: -0.02, roomId: "a_master",
+        pan: { yawFrom: 3.10, yawTo: 2.15, pitchFrom: -0.02, pitchTo: -0.03, dwell: 3.8 }
       },
       {
         icon: "🏢", group: "Upper Duplex",
-        label: "Upper Duplex Living (3rd Floor)",
-        floor: "3rd Floor • Identical 2nd Home",
-        story: "The 3rd & 4th floor duplex is 100% identical to Floors 1 & 2 (decided by lottery)—with even higher breezy views over the 40 ft road!",
-        transitLabel: "⬆️ Taking Lift to Identical 3rd Floor Duplex…",
+        label: "3rd Floor Lift Lobby & 2nd Duplex Door",
+        floor: "3rd Floor • Identical 2nd Duplex Entry",
+        story: "Walk up the common stairs to the 3rd floor—here is the grand double teak main entrance door to the 100% identical Upper Duplex (decided by lottery)!",
+        transitLabel: "🪜 Going Up Common Stairs to 3rd Floor…",
+        layer: 4, pos: [-18.2, 35.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "b_living",
+        pan: { yawFrom: 0.36, yawTo: -0.02, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
+      },
+      {
+        icon: "✨", group: "Upper Duplex",
+        label: "Inside 2nd Duplex (3rd Floor Living)",
+        floor: "3rd Floor • Identical 4BHK Home",
+        story: "Enter straight through the 3rd-floor main door—exact same 20 ft open foyer, big kitchen, 4 bedrooms & 4 attached baths, with higher breezy views!",
+        transitLabel: "✨ Entering 2nd Duplex Main Door…",
         layer: 4, pos: [7.6, 35.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "b_living",
-        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 4.8 }
+        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 4.5 }
       },
       {
         icon: "☀️", group: "Roof",
         label: "Shared Open Terrace & Solar",
         floor: "Roof Level • +50 ft",
-        story: "100% shared terrace with heat-reflective cool roof tiles (keeps 4th floor cool in summer), solar panels, and shaded pergola seating.",
+        story: "100% shared terrace with framed mumty door, heat-reflective cool roof tiles (keeps 4th floor cool in summer), solar panels & shaded pergola seating.",
         transitLabel: "☀️ Going Up to Shared Terrace (+50 ft)…",
         layer: 6, pos: [18.0, 55.8, -2.0], yaw: 3.05, pitch: -0.05, roomId: "terrace",
-        pan: { yawFrom: 2.66, yawTo: 3.44, pitchFrom: -0.05, pitchTo: -0.05, dwell: 5.0 }
+        pan: { yawFrom: 2.66, yawTo: 3.44, pitchFrom: -0.05, pitchTo: -0.05, dwell: 4.8 }
       }
     ];
 
-    // Real Open-Doorway Walking Paths (100% collision-free continuous walks between open connected rooms!)
+    // Real Continuous First-Person Walking & Stair-Climbing Paths (100% through real open doorways & solid stairs — ZERO wall clipping!)
     const TOUR_PATHS = {
-      "1->2": [[-18.2, 15.8, -8.4], [-12.0, 15.8, -8.4], [-7.5, 15.8, -7.8]],
-      "2->3": [[-7.5, 15.8, -7.8], [0.5, 15.8, -6.4], [7.6, 15.8, -4.4]],
-      "3->4": [[7.6, 15.8, -4.4], [13.2, 15.8, -2.9], [19.6, 15.8, -2.4], [20.0, 15.8, 1.2], [23.6, 15.8, 1.2]],
-      "5->6": [[12.5, 15.8, -8.2], [6.5, 15.8, -7.0], [1.0, 15.8, -5.2]],
-      "6->7": [[1.0, 15.8, -5.2], [-3.8, 15.8, -5.2], [-3.6, 15.8, -0.2], [-1.8, 15.8, 2.4], [-0.8, 15.8, 4.4]]
+      // Walk through Stilt Parking center driveway into enclosed Stilt Lift Lobby
+      "1->2": [[24.2, 5.8, 1.4], [12.0, 5.8, 1.4], [-2.5, 5.8, 1.4], [-10.6, 5.8, 0.6], [-10.8, 6.0, -6.8], [-12.4, 6.2, -6.8], [-17.4, 6.2, -8.4]],
+      // Climb Common Granite Staircase from Stilt Lobby up through real floor cutout to 1st Floor Lift Lobby
+      "2->3": [[-17.4, 6.2, -8.4], [-20.4, 6.2, -7.2], [-21.2, 6.2, -4.1], [-17.9, 11.0, -4.1], [-14.6, 15.8, -4.1], [-13.4, 15.8, -4.1], [-13.4, 15.8, -7.6], [-18.2, 15.8, -8.4]],
+      // Walk straight through Duplex 1 Grand Double Teak Main Door into 20 ft Open Foyer
+      "3->4": [[-18.2, 15.8, -8.4], [-12.0, 15.8, -8.4], [-7.5, 15.8, -7.8]],
+      // Walk down the 33 ft sunlit corridor into Grand East Living Room
+      "4->5": [[-7.5, 15.8, -7.8], [0.5, 15.8, -6.4], [7.6, 15.8, -4.4]],
+      // Walk around Living Room coffee table and straight out open East sliding glass doors onto Balcony
+      "5->6": [[7.6, 15.8, -4.4], [13.2, 15.8, -2.9], [19.6, 15.8, -2.4], [20.0, 15.8, 1.2], [23.6, 15.8, 1.2]],
+      // Walk back in from Balcony & cleanly around into NE Pooja Room
+      "6->7": [[23.6, 15.8, 1.2], [20.0, 15.8, 1.2], [19.6, 15.8, -2.4], [12.8, 15.8, -3.2], [11.6, 15.8, -7.4], [12.5, 15.8, -8.2]],
+      // Walk along bright North hall to Dining Area
+      "7->8": [[12.5, 15.8, -8.2], [6.5, 15.8, -7.0], [1.0, 15.8, -5.2]],
+      // Walk cleanly west of Dining Table & straight into open Big Family Kitchen
+      "8->9": [[1.0, 15.8, -5.2], [-3.8, 15.8, -5.2], [-3.6, 15.8, -0.2], [-1.8, 15.8, 2.4], [-0.8, 15.8, 4.4]],
+      // Walk out Kitchen & straight through framed Parents Bedroom doorway
+      "9->10": [[-0.8, 15.8, 4.4], [-2.4, 15.8, 1.6], [-5.8, 15.8, 0.2], [-11.2, 15.8, 0.2], [-15.2, 15.8, 0.8]],
+      // Walk out Parents Bedroom & CLIMB UP Floating Wooden Internal Duplex Staircase (Flight 1 -> Mid-Landing -> Flight 2) to 2nd Floor Lounge!
+      "10->11": [[-15.2, 15.8, 0.8], [-11.2, 15.8, 0.2], [-5.8, 15.8, 1.4], [-5.8, 15.8, 3.2], [-5.8, 20.5, 9.4], [-9.2, 20.6, 9.4], [-9.2, 25.8, 1.8], [-9.2, 25.8, -0.4], [-2.4, 25.8, 0.2], [0.2, 25.8, 2.8]],
+      // Walk from Upstairs Lounge straight through SW Master Bedroom 1 doorway
+      "11->12": [[0.2, 25.8, 2.8], [-2.2, 25.8, 0.2], [-8.4, 25.8, 0.2], [-11.2, 25.8, 0.2], [-15.2, 25.8, 0.8]],
+      // Walk out Master 1 across central sunlit bridge & straight through SE Master Bedroom 2 doorway
+      "12->13": [[-15.2, 25.8, 0.8], [-11.2, 25.8, 0.2], [-2.0, 25.8, 0.2], [5.0, 25.8, 0.8], [7.3, 25.8, 1.2], [9.6, 25.8, 3.2]],
+      // Walk out Master 2 & straight through NE 4th Bedroom doorway
+      "13->14": [[9.6, 25.8, 3.2], [7.3, 25.8, 1.2], [5.2, 25.8, 0.2], [5.2, 25.8, -2.6], [7.3, 25.8, -3.0], [10.4, 25.8, -3.4]],
+      // Walk out 4th Bedroom along 2nd-floor bridge overlooking 20 ft atrium & EXIT through 2nd Floor Door into Common Lift Lobby!
+      "14->15": [[10.4, 25.8, -3.4], [7.3, 25.8, -3.0], [4.6, 25.8, -2.0], [-6.6, 25.8, -2.0], [-8.4, 25.8, -3.6], [-8.4, 25.8, -8.4], [-12.0, 25.8, -8.4], [-17.6, 25.8, -8.4]],
+      // Climb Common Granite Staircase from 2nd Floor Lift Lobby up to 3rd Floor Lift Lobby (2nd Duplex Main Door!)
+      "15->16": [[-17.6, 25.8, -8.4], [-20.4, 25.8, -7.2], [-21.2, 25.8, -4.1], [-17.9, 30.8, -4.1], [-14.6, 35.8, -4.1], [-13.4, 35.8, -4.1], [-13.4, 35.8, -7.6], [-18.2, 35.8, -8.4]],
+      // ENTER 2nd Duplex through its 3rd-Floor Grand Double Teak Main Door straight into the identical Living Room!
+      "16->17": [[-18.2, 35.8, -8.4], [-12.0, 35.8, -8.4], [-7.5, 35.8, -7.8], [0.5, 35.8, -6.4], [7.6, 35.8, -4.4]]
     };
 
     // 3. GEOMETRY & COLLISION BUILDER (With Real Doorways, Lintels & Windows!)
@@ -944,9 +1007,9 @@
       if (curZ < z1) addBox(x0, yBase, curZ, x1, yBase + wH, z1, wallCol, layer, { solid: true });
     }
 
-    // Architectural helper: Split a floor/tile slab cleanly around the NW Common Stairwell Cutout (x=-19.0..-14.2, z=-5.9..-2.3)
+    // Architectural helper: Split a floor/tile slab cleanly around the NW Common Stairwell Cutout (x=-19.2..-14.6, z=-5.9..-2.3)
     function addSlabWithStairCutout(x0, x1, z0, z1, y0, y1, col, layer, opts = {}) {
-      const cx0 = -19.0, cx1 = -14.2, cz0 = -5.9, cz1 = -2.3;
+      const cx0 = -19.2, cx1 = -14.6, cz0 = -5.9, cz1 = -2.3;
       if (x1 <= cx0 || x0 >= cx1 || z1 <= cz0 || z0 >= cz1) {
         addBox(x0, y0, z0, x1, y1, z1, col, layer, opts);
         return;
@@ -989,13 +1052,13 @@
       addBox(-21.17, baseY + 4.18, -6.93, -21.12, baseY + 4.38, -6.81, '#22c55e', layer, { emissive: true });
       addBox(-21.17, baseY + 3.82, -6.93, -21.12, baseY + 4.02, -6.81, '#f59e0b', layer, { emissive: true });
 
-      // 2. Solid Concrete & Dark-Granite Common Staircase (x=-21.0..-14.2, z=-5.9..-2.35, lands cleanly 2.2 ft BEFORE Main Door!)
+      // 2. Solid Concrete & Dark-Granite Common Staircase (x=-21.2..-14.6, z=-5.9..-2.35, lands cleanly 2.3 ft BEFORE Main Door!)
       if (hasStairsUp) {
         const steps = 13;
         const rise = floorH / steps;
-        const run = 6.8 / steps;
+        const run = 6.6 / steps;
         for (let s = 0; s < steps; s++) {
-          const sx0 = -21.0 + s * run;
+          const sx0 = -21.2 + s * run;
           const sx1 = sx0 + run + 0.04;
           const topY = baseY + (s + 1) * rise;
           // Continuous solid concrete step body & sloped waist soffit (ZERO floating gaps!)
@@ -1012,14 +1075,14 @@
           addBox(sx0 - 0.04, topY + 2.95, -5.92, sx1 + 0.06, topY + 3.12, -5.74, '#cbd5e1', layer, { car: true });
         }
         // Subtle solid collider blocking walking directly into the ascending stairs body from Lobby
-        colliders[layer].push({ x0: -19.2, z0: -5.95, x1: -14.2, z1: -2.3 });
+        colliders[layer].push({ x0: -19.2, z0: -5.95, x1: -14.6, z1: -2.3 });
       }
 
-      // 3. Sleek Safety Glass & Brushed-Steel Guardrail Protecting Stairwell Floor Cutout (x=-19.0..-14.2, z=-5.95)
+      // 3. Sleek Safety Glass & Brushed-Steel Guardrail Protecting Stairwell Floor Cutout (x=-19.2..-14.6, z=-5.95)
       if (hasCutoutGuard) {
-        addBox(-19.0, baseY + 0.08, -5.96, -14.2, baseY + 3.25, -5.84, '#88c5e0', layer, { glass: true, solid: true });
-        addBox(-19.05, baseY + 3.22, -6.02, -14.15, baseY + 3.38, -5.78, '#cbd5e1', layer, { car: true });
-        for (const px of [-19.0, -16.6, -14.2]) {
+        addBox(-19.2, baseY + 0.08, -5.96, -14.6, baseY + 3.25, -5.84, '#88c5e0', layer, { glass: true, solid: true });
+        addBox(-19.25, baseY + 3.22, -6.02, -14.55, baseY + 3.38, -5.78, '#cbd5e1', layer, { car: true });
+        for (const px of [-19.2, -16.9, -14.6]) {
           addBox(px - 0.08, baseY, -6.00, px + 0.08, baseY + 3.32, -5.80, '#64748b', layer, { car: true });
         }
       }
@@ -1190,16 +1253,19 @@
       addBox(-26.5, 0.5, -11.75, 22, 1.0, 11.75, '#b6b2a8', 1, { tile: true });
       for (const cx of [-26.3, -10.8, 5.2, 21.0]) {
         for (const cz of [-11.55, -1.6, 10.6]) {
-          addBox(cx, 1.0, cz, cx + 1.1, 10.0, cz + 1.1, C_STUCCO, 1, { solid: true });
+          // Align the NW stairwell corner RCC column cleanly flush with the Stilt Lobby South wall so the lobby walkway stays wide open!
+          const px = (cx === -10.8 && cz === -1.6) ? -12.6 : cx;
+          const pz = (cx === -10.8 && cz === -1.6) ? -2.6 : cz;
+          addBox(px, 1.0, pz, px + 1.1, 10.0, pz + 1.1, C_STUCCO, 1, { solid: true });
         }
       }
-      // Parking bays (cleanly spaced East of the NW Lift & Stair Lobby!)
-      addBox(4.0, 1.01, -10.5, 18.6, 1.05, -2.5, '#9aa3ad', 1);
-      addBox(4.0, 1.02, -10.5, 4.5, 1.06, -2.5, C_A_ACCENT, 1);
-      addBox(-11.6, 1.01, -10.5, 2.2, 1.05, -2.5, '#9aa3ad', 1);
-      addBox(4.0, 1.01, 2.5, 18.6, 1.05, 10.2, '#9aa3ad', 1);
-      addBox(4.0, 1.02, 2.5, 4.5, 1.06, 10.2, C_B_ACCENT, 1);
-      addBox(-11.6, 1.01, 2.5, 2.2, 1.05, 10.2, '#9aa3ad', 1);
+      // Parking bays (generous 2.9 ft clear walkable lobby apron East of NW Lift Lobby!)
+      addBox(6.0, 1.01, -10.5, 20.2, 1.05, -2.5, '#9aa3ad', 1);
+      addBox(6.0, 1.02, -10.5, 6.5, 1.06, -2.5, C_A_ACCENT, 1);
+      addBox(-9.5, 1.01, -10.5, 4.4, 1.05, -2.5, '#9aa3ad', 1);
+      addBox(6.0, 1.01, 2.5, 20.2, 1.05, 10.2, '#9aa3ad', 1);
+      addBox(6.0, 1.02, 2.5, 6.5, 1.06, 10.2, C_B_ACCENT, 1);
+      addBox(-9.5, 1.01, 2.5, 4.4, 1.05, 10.2, '#9aa3ad', 1);
 
       function addCar(cx, cz, bodyHex) {
         const y = 1.05;
@@ -1216,10 +1282,10 @@
         addBox(cx + 6.75, y + 1.7, cz - 2.3, cx + 6.95, y + 2.3, cz - 1.3, '#fef9c3', 1, { emissive: true });
         addBox(cx + 6.75, y + 1.7, cz + 1.3, cx + 6.95, y + 2.3, cz + 2.3, '#fef9c3', 1, { emissive: true });
       }
-      addCar(11.2, -6.5, '#3b6ea5');
-      addCar(-4.7, -6.5, '#cbd5e1');
-      addCar(11.2, 6.4, '#2f7a68');
-      addCar(-4.7, 6.4, '#475569');
+      addCar(13.0, -6.5, '#3b6ea5');
+      addCar(-2.5, -6.5, '#cbd5e1');
+      addCar(13.0, 6.4, '#2f7a68');
+      addCar(-2.5, 6.4, '#475569');
 
       // NE Sump & Borewell + EV chargers
       addBox(23.5, 0.5, -11.5, 27.5, 0.85, -7.0, '#64748b', 1);
@@ -1602,8 +1668,8 @@
       addBox(-11.72, 56.2, -6.3, -11.55, 57.0, -5.9, C_WARM_LAMP, 6, { emissive: true }); // Terrace exit porch light
       addBox(-26.5, 58.5, -11.7, -11.4, 59.1, -1.7, C_CHARCOAL, 6); // Mumty roof coping slab
       // Safety glass parapet around the top of the 4th-floor stairwell inside Mumty
-      addBox(-19.0, 50.7, -5.95, -14.2, 53.9, -5.82, C_GLASS, 6, { glass: true, solid: true });
-      addBox(-19.05, 53.85, -6.00, -14.15, 54.02, -5.78, '#cbd5e1', 6, { car: true });
+      addBox(-19.2, 50.7, -5.95, -14.6, 53.9, -5.82, C_GLASS, 6, { glass: true, solid: true });
+      addBox(-19.25, 53.85, -6.00, -14.55, 54.02, -5.78, '#cbd5e1', 6, { car: true });
       // Dual Overhead Water Tanks neatly seated on the Mumty Roof
       addBox(-24.4, 61.0, -10.0, -21.8, 64.6, -7.2, '#e2e8f0', 6);
       addBox(-18.2, 59.1, -9.8, -14.0, 63.2, -5.6, '#e2e8f0', 6);
@@ -1941,9 +2007,10 @@
       walkVel: [0, 0, 0],
       walkYaw: 0.0, targetWalkYaw: 0.0,
       walkPitch: -0.02, targetWalkPitch: -0.02,
-      walkSpotIdx: 1,
+      walkSpotIdx: 3,
       bobPhase: 0,
       autoTour: false,
+      orbitStory: false,
       autoPauseT: 0,
       hoverFloorPt: null, // [x, y, z] for live 3D floor reticle
       keys: {}
@@ -2153,10 +2220,13 @@
         return [a[0] + (b[0] - a[0]) * localT, a[1] + (b[1] - a[1]) * localT, a[2] + (b[2] - a[2]) * localT];
       };
       const pos = getPt(cu);
-      const ahead = getPt(Math.min(1, cu + 0.12));
-      const behind = getPt(Math.max(0, cu - 0.04));
-      const yaw = Math.atan2(ahead[2] - behind[2], ahead[0] - behind[0]);
-      return { pos, yaw };
+      const ahead = getPt(Math.min(1, cu + 0.09));
+      const behind = getPt(Math.max(0, cu - 0.03));
+      const dx = ahead[0] - behind[0], dy = ahead[1] - behind[1], dz = ahead[2] - behind[2];
+      const dh = Math.hypot(dx, dz);
+      const yaw = dh > 1e-4 ? Math.atan2(dz, dx) : 0;
+      const pitch = Math.max(-0.22, Math.min(0.26, Math.atan2(dy, Math.max(0.5, dh)) * 0.50));
+      return { pos, yaw, pitch, isClimbing: Math.abs(dy) > 0.35 };
     }
 
     function getOpenWalkPath(fromIdx, toIdx) {
@@ -2182,6 +2252,7 @@
     function glideToOrbit(cfg) {
       state.mode = "orbit";
       state.autoTour = false;
+      state.orbitStory = false;
       syncModeButtons();
       syncAutoTourBtns();
       state.targetYaw = cfg.yaw;
@@ -2207,16 +2278,36 @@
       const idx = (spotIdx + WALK_SPOTS.length) % WALK_SPOTS.length;
       const spot = WALK_SPOTS[idx];
       state.walkSpotIdx = idx;
-      state.mode = "walk";
       state.exploded = false;
       if (state.sliceLayer < 6) setSlice(6);
       state.walkVel = [0, 0, 0];
       state.autoPauseT = 0;
       storyProgFill.style.width = "0%";
-      syncModeButtons();
-      syncToggles();
       document.getElementById("inspector-card").classList.add("hidden");
       state.selectedRoom = ROOMS.find(r => r.id === spot.roomId) || null;
+
+      // Special Outside Building Showcase Stop (Stop 0 — Full 30x60 Building Overview before walking in!)
+      if (spot.isOrbit) {
+        const op = spot.orbitPan;
+        state.mode = "orbit";
+        state.orbitStory = true;
+        updateWalkHud(spot, idx);
+        syncModeButtons();
+        syncToggles();
+        state.yaw = op.yawFrom; state.targetYaw = op.yawFrom;
+        state.pitch = op.pitchFrom; state.targetPitch = op.pitchFrom;
+        state.dist = op.dist; state.targetDist = op.dist;
+        state.target = [...op.target]; state.targetGoal = [...op.target];
+        tourVeilPill.textContent = spot.transitLabel || `${spot.icon} ${spot.label}`;
+        tourVeil.style.opacity = "1";
+        state.anim = { type: "fade_in", t: 0, dur: 0.42 };
+        return;
+      }
+
+      state.mode = "walk";
+      state.orbitStory = false;
+      syncModeButtons();
+      syncToggles();
 
       // In auto-tour, land cleanly on the start angle of the room's smooth single-direction gimbal pan!
       const usePanStart = state.autoTour && !keepLook && spot.pan;
@@ -2235,8 +2326,17 @@
         return;
       }
 
-      // Instant jump (e.g., entering Inside mode from Outside / Start Guided Tour) with a soft fade-in—NEVER fly through walls!
+      // Instant jump (e.g., entering Inside mode from Outside): smooth dissolve while staying in Orbit until veiled—NEVER pop!
       if (opts.instant || !wasWalking) {
+        if (!wasWalking && !opts.instant) {
+          state.mode = "orbit"; // Hold Outside view smoothly while veil fades to opaque, then swap cleanly to Walk!
+          tourVeilPill.textContent = spot.transitLabel || `${spot.icon} ${spot.label}`;
+          state.anim = {
+            type: "dissolve", t: 0, dur: 0.72, swapped: false,
+            destIdx: idx, destSpot: spot, destPos: [...spot.pos], destYaw, destPitch
+          };
+          return;
+        }
         updateWalkHud(spot, idx);
         state.walkPos = [...spot.pos];
         state.walkYaw = destYaw;
@@ -2249,16 +2349,16 @@
         return;
       }
 
-      // Check if there is a real collision-free open-doorway walking path between these two spots!
+      // Check if there is a real collision-free continuous walking/stair-climbing path between these two spots!
       const openPts = getOpenWalkPath(prevIdx, idx);
-      const closeEnough = Math.hypot(state.walkPos[0] - WALK_SPOTS[prevIdx].pos[0], state.walkPos[2] - WALK_SPOTS[prevIdx].pos[2]) < 3.5;
+      const closeEnough = Math.hypot(state.walkPos[0] - WALK_SPOTS[prevIdx].pos[0], state.walkPos[2] - WALK_SPOTS[prevIdx].pos[2]) < 4.0;
       if (openPts && closeEnough) {
         updateWalkHud(spot, idx);
         tourVeil.style.opacity = "0";
         const fullPts = [state.walkPos, ...openPts.slice(1)];
         const pathObj = buildSmoothPath(fullPts);
-        const walkSpeed = state.autoTour ? 6.8 : 11.5; // Calm steady walking pace during auto-tour!
-        const dur = Math.max(state.autoTour ? 1.75 : 0.95, Math.min(state.autoTour ? 3.1 : 1.75, pathObj.total / walkSpeed));
+        const walkSpeed = state.autoTour ? 8.2 : 13.5; // Smooth steady real walking pace!
+        const dur = Math.max(state.autoTour ? 1.8 : 1.0, Math.min(state.autoTour ? 5.6 : 2.6, pathObj.total / walkSpeed));
         state.anim = {
           type: "walk_path", t: 0, dur,
           path: pathObj,
@@ -2268,15 +2368,15 @@
         return;
       }
 
-      // Otherwise (floor change or closed bedroom door): silky cinematic cross-dissolve — ZERO wall clipping!
+      // Otherwise (jumping across unrelated floors from Rooms picker, or 3rd Floor -> Roof): silky cross-dissolve!
       const isFloorChange = WALK_SPOTS[prevIdx].layer !== spot.layer;
       const customLabel = (prevIdx === WALK_SPOTS.length - 1 && idx === 0)
-        ? "🔄 Restarting Tour from Ground Parking…"
+        ? "🔄 Back to Full Building Overview…"
         : (spot.transitLabel || `${spot.icon} ${spot.label}`);
       tourVeilPill.textContent = customLabel;
       state.anim = {
         type: "dissolve", t: 0,
-        dur: isFloorChange ? 0.82 : 0.58,
+        dur: isFloorChange ? 0.78 : 0.56,
         swapped: false,
         destIdx: idx,
         destSpot: spot,
@@ -2327,18 +2427,18 @@
       const storyCard = document.getElementById("story-card");
       const orbitDock = document.getElementById("orbit-dock");
       const mmap = document.getElementById("minimap-wrap");
-      if (state.mode === "orbit") {
+      if (state.mode === "orbit" && !state.orbitStory) {
         o.className = "seg-btn active";
         w.className = "seg-btn";
         storyCard.classList.add("hidden");
         orbitDock.classList.remove("hidden");
         mmap.classList.add("hidden");
       } else {
-        w.className = "seg-btn active";
-        o.className = "seg-btn";
+        o.className = state.mode === "orbit" ? "seg-btn active" : "seg-btn";
+        w.className = state.mode === "walk"  ? "seg-btn active" : "seg-btn";
         storyCard.classList.remove("hidden");
         orbitDock.classList.add("hidden");
-        if (state.forceMobileMap) mmap.classList.remove("hidden");
+        if (state.mode === "walk" && state.forceMobileMap) mmap.classList.remove("hidden");
         else mmap.classList.add("hidden");
       }
     }
@@ -2493,13 +2593,13 @@
     // 9. POPULATE FRIENDLY ROOMS SHEET, PINS, MINI-MAP & TOUCH HANDLERS
     // =========================================================================
     const roomsGrid = document.getElementById("rooms-grid");
-    const groups = ["Parking", "Lower Floor", "Upper Floor", "Upper Duplex", "Roof"];
+    const groups = ["Outside", "Parking", "Lower Floor", "Upper Floor", "Upper Duplex", "Roof"];
     groups.forEach(grp => {
       const items = WALK_SPOTS.map((s, i) => ({ s, i })).filter(x => x.s.group === grp);
       if (!items.length) return;
       const lbl = document.createElement("div");
       lbl.className = "sheet-group-title";
-      lbl.textContent = grp === "Lower Floor" ? "1st Floor (Living, Kitchen & Parents Room)" : grp === "Upper Floor" ? "2nd Floor (3 Bedrooms & All Attached Baths)" : grp === "Upper Duplex" ? "3rd & 4th Floor (Identical 2nd Duplex)" : grp;
+      lbl.textContent = grp === "Outside" ? "Full Building Overview" : grp === "Lower Floor" ? "1st Floor (Duplex 1 Living, Kitchen & Parents Room)" : grp === "Upper Floor" ? "2nd Floor (3 Bedrooms, Baths & Exit to Lift)" : grp === "Upper Duplex" ? "3rd & 4th Floor (Identical 2nd Duplex)" : grp;
       roomsGrid.appendChild(lbl);
       const wrap = document.createElement("div");
       wrap.className = "room-cards";
@@ -2669,12 +2769,12 @@
 
     document.getElementById("btn-mode-orbit").onclick = () => {
       closeSheets(); welcomeModal.classList.add("hidden"); stopAutoTour();
-      state.mode = "orbit"; state.anim = null; syncModeButtons();
+      state.mode = "orbit"; state.orbitStory = false; state.anim = null; syncModeButtons();
     };
     document.getElementById("btn-mode-walk").onclick = () => {
       closeSheets(); welcomeModal.classList.add("hidden"); stopAutoTour();
       if (state.mode !== "walk") {
-        glideToWalkSpot(1, false); // Start right outside Main Teak Door!
+        glideToWalkSpot(3, false, { instant: true }); // Start right outside Duplex 1 Main Teak Door!
         showToast("👆 Swipe to look around • Tap Next Room ▶ to walk through the home");
       }
     };
@@ -2898,19 +2998,22 @@
         } else if (state.anim.type === "walk_path") {
           const sample = samplePath(state.anim.path, e);
           state.walkPos = sample.pos;
-          // Exact deterministic look-ahead yaw blending: zero lag, zero snap at start or end!
-          let desiredYaw;
-          if (u < 0.28) {
-            const k = smootherstep(u / 0.28);
-            desiredYaw = state.anim.fromYaw + shortestAngleDelta(state.anim.fromYaw, sample.yaw) * k;
-          } else if (u < 0.62) {
-            desiredYaw = sample.yaw;
+          // Silky Steadicam look-ahead gaze: smoothly follows walking direction & stair turns, landing cleanly on toYaw!
+          const followDamp = 1 - Math.exp(-5.6 * dt);
+          if (u < 0.78) {
+            const targetH = u < 0.16
+              ? state.anim.fromYaw + shortestAngleDelta(state.anim.fromYaw, sample.yaw) * smootherstep(u / 0.16)
+              : sample.yaw;
+            state.walkYaw += shortestAngleDelta(state.walkYaw, targetH) * followDamp;
           } else {
-            const k = smootherstep((u - 0.62) / 0.38);
-            desiredYaw = sample.yaw + shortestAngleDelta(sample.yaw, state.anim.toYaw) * k;
+            const k = smootherstep((u - 0.78) / 0.22);
+            const blended = state.walkYaw + shortestAngleDelta(state.walkYaw, state.anim.toYaw) * Math.max(followDamp, k);
+            state.walkYaw = blended;
           }
-          state.walkYaw = desiredYaw;
-          state.walkPitch = state.anim.fromPitch + (state.anim.toPitch - state.anim.fromPitch) * e;
+          const targetPitch = sample.isClimbing
+            ? sample.pitch
+            : (state.anim.fromPitch + (state.anim.toPitch - state.anim.fromPitch) * e);
+          state.walkPitch += (targetPitch - state.walkPitch) * (1 - Math.exp(-6.0 * dt));
           state.targetWalkYaw = state.walkYaw; state.targetWalkPitch = state.walkPitch;
           storyProgFill.style.width = "0%";
         } else if (state.anim.type === "dissolve") {
@@ -2921,22 +3024,28 @@
             tourVeil.style.opacity = "1";
             if (!state.anim.swapped) {
               state.anim.swapped = true;
+              state.mode = "walk";
+              state.orbitStory = false;
               state.walkPos = [...state.anim.destPos];
               state.walkYaw = state.anim.destYaw;
               state.walkPitch = state.anim.destPitch;
               state.targetWalkYaw = state.walkYaw;
               state.targetWalkPitch = state.walkPitch;
               updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+              syncModeButtons();
             }
           } else {
             if (!state.anim.swapped) {
               state.anim.swapped = true;
+              state.mode = "walk";
+              state.orbitStory = false;
               state.walkPos = [...state.anim.destPos];
               state.walkYaw = state.anim.destYaw;
               state.walkPitch = state.anim.destPitch;
               state.targetWalkYaw = state.walkYaw;
               state.targetWalkPitch = state.walkPitch;
               updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+              syncModeButtons();
             }
             tourVeil.style.opacity = (1 - smootherstep((u - 0.56) / 0.44)).toFixed(3);
           }
@@ -2962,6 +3071,21 @@
           }
           state.anim = null;
           state.autoPauseT = 0;
+        }
+      } else if (state.mode === "orbit" && state.autoTour && state.orbitStory) {
+        // Chapter 1: Calm aerial showcase of the entire 30x60 twin duplex building before walking into Parking!
+        const curSpot = WALK_SPOTS[state.walkSpotIdx];
+        const op = curSpot.orbitPan;
+        state.autoPauseT += dt;
+        const pU = Math.min(1, state.autoPauseT / op.dwell);
+        const pE = smootherstep(pU);
+        state.yaw = op.yawFrom + shortestAngleDelta(op.yawFrom, op.yawTo) * pE;
+        state.pitch = op.pitchFrom + (op.pitchTo - op.pitchFrom) * pE;
+        state.targetYaw = state.yaw; state.targetPitch = state.pitch;
+        storyProgFill.style.width = (pU * 100).toFixed(1) + "%";
+        if (pU >= 1) {
+          state.autoPauseT = 0;
+          glideToWalkSpot((state.walkSpotIdx + 1) % WALK_SPOTS.length, false);
         }
       } else if (state.mode === "walk" && state.autoTour) {
         // Calm, steady, single-direction real-estate gimbal sweep (zero jerky back-and-forth wobble!)
@@ -3136,7 +3260,7 @@
       const curWalkLayer = getCurrentWalkLayer();
       for (const { spot, el } of walkSpotEls) {
         // Hide floating floor target circles during Auto Tour & transitions so the view stays cinema-clean!
-        if (state.mode !== "walk" || state.autoTour || state.anim || spot.layer !== curWalkLayer) { el.style.display = "none"; continue; }
+        if (spot.isOrbit || state.mode !== "walk" || state.autoTour || state.anim || spot.layer !== curWalkLayer) { el.style.display = "none"; continue; }
         const dist = Math.hypot(spot.pos[0] - state.walkPos[0], spot.pos[2] - state.walkPos[2]);
         if (dist < 3.4) { el.style.display = "none"; continue; }
         const clip = M4.transformVec4(mvp, [spot.pos[0], spot.pos[1] - 4.7, spot.pos[2], 1]);
