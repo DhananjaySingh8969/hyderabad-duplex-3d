@@ -663,29 +663,29 @@
       },
       {
         icon: "🛗", group: "Parking",
-        label: "Stilt Lift Lobby & Ground Stairs",
+        label: "Stilt Lift Lobby & Dog-Leg Stairs",
         floor: "Ground Level • Lift & Common Stairs",
-        story: "Walk past the parked cars into the wide 4.6 ft Lift Lobby—4-person brushed-stainless lift right beside the wide-open granite common staircase.",
+        story: "Walk past the parked cars into the wide 7.6 × 4.4 ft Lift Lobby—4-person brushed-stainless lift on the side with a wide 3.4 ft completely open landing into the 2-flight granite staircase.",
         transitLabel: "🛗 Ground Lift & Stair Lobby",
-        layer: 1, pos: [-15.2, 6.2, -8.8], yaw: 1.57, pitch: -0.02, roomId: "stilt",
-        pan: { yawFrom: 1.42, yawTo: 2.68, pitchFrom: -0.02, pitchTo: -0.03, dwell: 4.0 }
+        layer: 1, pos: [-14.2, 6.2, -8.8], yaw: 1.57, pitch: -0.02, roomId: "stilt",
+        pan: { yawFrom: 1.38, yawTo: 2.55, pitchFrom: -0.02, pitchTo: -0.03, dwell: 4.0 }
       },
       {
         icon: "🚪", group: "Lower Floor",
         label: "1st Floor Lift Lobby & Main Door",
         floor: "1st Floor • Duplex 1 Main Entrance",
-        story: "Step off the wide sunlit stair landing into the 1st-floor Lift Lobby—lift doors on your right and Duplex 1's grand double teak door straight ahead.",
-        transitLabel: "🪜 Going Up to 1st Floor Lift Lobby…",
-        layer: 2, pos: [-18.2, 15.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "a_entrance",
-        pan: { yawFrom: 0.52, yawTo: -0.02, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
+        story: "Step straight off the 2-flight granite staircase into the wide 7.6 ft Lift Lobby—lift on your right, open landing behind you, and Duplex 1's grand double teak door straight ahead.",
+        transitLabel: "🪜 Climbing Common Stairs to 1st Floor…",
+        layer: 2, pos: [-15.4, 15.8, -8.6], yaw: 0.0, pitch: -0.02, roomId: "a_entrance",
+        pan: { yawFrom: 0.48, yawTo: -0.02, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
       },
       {
         icon: "✨", group: "Lower Floor",
         label: "Open Foyer & 20 ft High Ceiling",
         floor: "1st Floor • Entry Hall",
-        story: "Walk through the main door to a wide 33-foot sunlit view—soaring 20 ft double-height ceiling with chandelier overhead and zero stairs blocking the entry.",
+        story: "Walk through the main door to a wide 30-foot sunlit view—soaring 20 ft double-height ceiling with chandelier overhead and zero stairs blocking the entry.",
         transitLabel: "✨ Entering Duplex 1 Foyer…",
-        layer: 2, pos: [-7.5, 15.8, -7.8], yaw: 0.12, pitch: 0.08, roomId: "a_entrance",
+        layer: 2, pos: [-6.4, 15.8, -7.8], yaw: 0.12, pitch: 0.08, roomId: "a_entrance",
         pan: { yawFrom: -0.08, yawTo: 0.22, pitchFrom: 0.22, pitchTo: -0.02, dwell: 4.2 }
       },
       {
@@ -782,19 +782,19 @@
         icon: "🚪", group: "Upper Floor",
         label: "2nd Floor Exit Door → Lift Lobby",
         floor: "2nd Floor • Common Lift & Stairs",
-        story: "Step right out of the 2nd floor secondary exit door into the wide Lift & Stair Lobby—lift directly on your left and open stairs up to the 2nd duplex!",
+        story: "Step right out of the 2nd floor secondary exit door into the wide 7.6 ft Lift & Stair Lobby—lift directly on your left and wide 3.4 ft open stair landing up to the 2nd duplex!",
         transitLabel: "🚪 Stepping Out of 2nd Floor into Lift Lobby…",
-        layer: 3, pos: [-15.2, 25.8, -8.8], yaw: 1.57, pitch: -0.02, roomId: "a_master",
-        pan: { yawFrom: 1.42, yawTo: 2.68, pitchFrom: -0.02, pitchTo: -0.03, dwell: 3.8 }
+        layer: 3, pos: [-14.2, 25.8, -8.8], yaw: 1.57, pitch: -0.02, roomId: "a_master",
+        pan: { yawFrom: 1.38, yawTo: 2.55, pitchFrom: -0.02, pitchTo: -0.03, dwell: 3.8 }
       },
       {
         icon: "🏢", group: "Upper Duplex",
         label: "3rd Floor Lift Lobby & 2nd Duplex Door",
         floor: "3rd Floor • Identical 2nd Duplex Entry",
-        story: "Step off the wide 3rd-floor stair landing past the lift—here is the grand double teak main entrance door to the 100% identical Upper Duplex!",
-        transitLabel: "🪜 Going Up Common Stairs to 3rd Floor…",
-        layer: 4, pos: [-18.2, 35.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "b_living",
-        pan: { yawFrom: 0.52, yawTo: -0.02, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
+        story: "Step straight off the 2-flight granite staircase into the 3rd-floor Lift Lobby—lift on your right and the grand double teak main door to the 100% identical Upper Duplex ahead!",
+        transitLabel: "🪜 Climbing Common Stairs to 3rd Floor…",
+        layer: 4, pos: [-15.4, 35.8, -8.6], yaw: 0.0, pitch: -0.02, roomId: "b_living",
+        pan: { yawFrom: 0.48, yawTo: -0.02, pitchFrom: -0.03, pitchTo: -0.02, dwell: 3.8 }
       },
       {
         icon: "✨", group: "Upper Duplex",
@@ -818,14 +818,14 @@
 
     // Real Continuous First-Person Walking & Stair-Climbing Paths (100% through real open doorways & solid stairs — ZERO wall clipping!)
     const TOUR_PATHS = {
-      // Walk through Stilt Parking center driveway into wide North Stilt Lift Lobby archway
-      "1->2": [[24.2, 5.8, 1.4], [12.0, 5.8, 1.4], [-2.5, 5.8, 1.4], [-10.6, 5.8, 0.6], [-10.8, 6.0, -8.6], [-12.4, 6.2, -8.6], [-15.2, 6.2, -8.8]],
-      // Climb Common Granite Staircase Westward onto wide 3.0 ft sunlit West Top Landing -> walk smoothly past 1st-Floor Lift to Main Door!
-      "2->3": [[-15.2, 6.2, -8.8], [-17.5, 6.2, -8.2], [-17.2, 6.2, -4.2], [-19.8, 11.0, -4.2], [-22.8, 15.8, -4.2], [-24.2, 15.8, -4.2], [-24.2, 15.8, -8.6], [-18.2, 15.8, -8.4]],
-      // Walk straight through Duplex 1 Grand Double Teak Main Door into 20 ft Open Foyer
-      "3->4": [[-18.2, 15.8, -8.4], [-12.0, 15.8, -8.4], [-7.5, 15.8, -7.8]],
-      // Walk down the 33 ft sunlit corridor into Grand East Living Room
-      "4->5": [[-7.5, 15.8, -7.8], [0.5, 15.8, -6.4], [7.6, 15.8, -4.4]],
+      // Walk through Stilt Parking center driveway into wide North Stilt Lift Lobby archway (at x=-9.8)
+      "1->2": [[24.2, 5.8, 1.4], [12.0, 5.8, 1.4], [-0.5, 5.8, 1.4], [-8.4, 5.8, 0.6], [-8.5, 6.0, -8.6], [-10.4, 6.2, -8.6], [-14.2, 6.2, -8.8]],
+      // Real 2-Flight U-Shaped Dog-Leg Climb: Wide 3.4 ft Landing -> Flight 1 West -> Sunlit 3.0 ft West Mid-Landing -> Flight 2 East -> Straight into 7.6 ft 1st-Floor Lift Lobby!
+      "2->3": [[-14.2, 6.2, -8.8], [-15.7, 6.2, -7.8], [-15.7, 6.2, -4.4], [-17.4, 6.2, -4.4], [-22.8, 10.7, -4.4], [-24.3, 10.9, -4.8], [-24.3, 11.1, -8.9], [-22.8, 11.3, -8.9], [-17.4, 15.8, -8.9], [-15.4, 15.8, -8.6]],
+      // Walk straight through Duplex 1 Grand Double Teak Main Door (x=-9.8) into 20 ft Open Foyer
+      "3->4": [[-15.4, 15.8, -8.6], [-9.8, 15.8, -8.6], [-6.4, 15.8, -7.8]],
+      // Walk down the 30 ft sunlit corridor into Grand East Living Room
+      "4->5": [[-6.4, 15.8, -7.8], [0.5, 15.8, -6.4], [7.6, 15.8, -4.4]],
       // Walk around Living Room coffee table and straight out open East sliding glass doors onto Balcony
       "5->6": [[7.6, 15.8, -4.4], [13.2, 15.8, -2.9], [19.6, 15.8, -2.4], [20.0, 15.8, 1.2], [23.6, 15.8, 1.2]],
       // Walk back in from Balcony & cleanly around into NE Pooja Room
@@ -844,12 +844,12 @@
       "12->13": [[-16.6, 25.8, 0.4], [-11.2, 25.8, 0.2], [-2.0, 25.8, 0.2], [5.0, 25.8, 0.8], [7.3, 25.8, 1.2], [10.4, 25.8, 2.8]],
       // Walk out Master 2 & straight through flush NE 4th Bedroom doorway (at x=10.0)
       "13->14": [[10.4, 25.8, 2.8], [7.3, 25.8, 1.2], [5.4, 25.8, 0.2], [5.6, 25.8, -3.0], [10.0, 25.8, -3.0], [11.8, 25.8, -3.4]],
-      // Walk out 4th Bedroom along 2nd-floor bridge overlooking 20 ft atrium & EXIT through 2nd Floor Door into wide Lift Lobby!
-      "14->15": [[11.8, 25.8, -3.4], [10.0, 25.8, -3.0], [5.6, 25.8, -3.0], [4.4, 25.8, -2.0], [-6.6, 25.8, -2.0], [-8.4, 25.8, -3.6], [-8.4, 25.8, -8.4], [-12.0, 25.8, -8.4], [-15.2, 25.8, -8.8]],
-      // Climb Common Granite Staircase Westward from 2nd Floor onto wide 3rd-Floor West Top Landing -> walk past Lift to 2nd Duplex Main Door!
-      "15->16": [[-15.2, 25.8, -8.8], [-17.5, 25.8, -8.2], [-17.2, 25.8, -4.2], [-19.8, 30.8, -4.2], [-22.8, 35.8, -4.2], [-24.2, 35.8, -4.2], [-24.2, 35.8, -8.6], [-18.2, 35.8, -8.4]],
-      // ENTER 2nd Duplex through its 3rd-Floor Grand Double Teak Main Door straight into the identical Living Room!
-      "16->17": [[-18.2, 35.8, -8.4], [-12.0, 35.8, -8.4], [-7.5, 35.8, -7.8], [0.5, 35.8, -6.4], [7.6, 35.8, -4.4]]
+      // Walk out 4th Bedroom along 2nd-floor bridge overlooking 20 ft atrium & EXIT through 2nd Floor Door (x=-9.8) into wide 7.6 ft Lift Lobby!
+      "14->15": [[11.8, 25.8, -3.4], [10.0, 25.8, -3.0], [5.6, 25.8, -3.0], [4.4, 25.8, -2.0], [-6.6, 25.8, -2.0], [-7.2, 25.8, -3.6], [-7.2, 25.8, -8.4], [-9.8, 25.8, -8.5], [-14.2, 25.8, -8.8]],
+      // Real 2-Flight U-Shaped Dog-Leg Climb from 2nd Floor to 3rd Floor Lift Lobby (2nd Duplex Main Door!)
+      "15->16": [[-14.2, 25.8, -8.8], [-15.7, 25.8, -7.8], [-15.7, 25.8, -4.4], [-17.4, 25.8, -4.4], [-22.8, 30.5, -4.4], [-24.3, 30.8, -4.8], [-24.3, 31.1, -8.9], [-22.8, 31.3, -8.9], [-17.4, 35.8, -8.9], [-15.4, 35.8, -8.6]],
+      // ENTER 2nd Duplex through its 3rd-Floor Grand Double Teak Main Door (x=-9.8) straight into the identical Living Room!
+      "16->17": [[-15.4, 35.8, -8.6], [-9.8, 35.8, -8.6], [-6.4, 35.8, -7.8], [0.5, 35.8, -6.4], [7.6, 35.8, -4.4]]
     };
 
     // 3. GEOMETRY & COLLISION BUILDER (With Real Doorways, Lintels & Windows!)
@@ -1007,10 +1007,10 @@
       if (curZ < z1) addBox(x0, yBase, curZ, x1, yBase + wH, z1, wallCol, layer, { solid: true });
     }
 
-    // Architectural helper: Split a floor/tile slab cleanly around the Common Stairwell Cutout (x=-22.8..-18.6, z=-6.2..-2.3)
-    // Leaves a WIDE 3.0 ft unobstructed West Top Landing (x=-25.8..-22.8) opening straight into the 4.6 ft North Lift Lobby!
+    // Architectural helper: Split a floor/tile slab cleanly around the FULL 2-Flight Dog-Leg Stairwell Tower (x=-25.8..-17.4, z=-11.1..-2.3)
+    // Leaves a MASSIVE 7.6 x 4.4 ft Open Lift Lobby + 3.4 x 4.3 ft Completely Unobstructed Flat Landing in front of BOTH Flights!
     function addSlabWithStairCutout(x0, x1, z0, z1, y0, y1, col, layer, opts = {}) {
-      const cx0 = -22.8, cx1 = -18.6, cz0 = -6.2, cz1 = -2.3;
+      const cx0 = -25.8, cx1 = -17.4, cz0 = -11.1, cz1 = -2.3;
       if (x1 <= cx0 || x0 >= cx1 || z1 <= cz0 || z0 >= cz1) {
         addBox(x0, y0, z0, x1, y1, z1, col, layer, opts);
         return;
@@ -1022,75 +1022,91 @@
       if (x1 > cx1) addBox(Math.max(x0, cx1), y0, midZ0, x1, y1, midZ1, col, layer, opts);
     }
 
-    // Architectural helper: Complete Zero-Blockage 4-Person MRL Lift (SE of Core, Facing NORTH into wide 4.6 ft Lobby)
-    // + Wide-Exit Solid Granite Common Staircase (Climbs East->West onto 3.0 ft Completely Unobstructed West Landing!)
+    // Architectural helper: TRUE Gold-Standard Hyderabad 2-Flight U-Shaped Dog-Leg Staircase (x=-25.8..-17.4)
+    // + Side-by-Side 4-Person MRL Lift (SE corner x=-14.0..-9.8, z=-6.5..-2.2) with WIDE 3.4 ft & 7.6 ft Unobstructed Landings!
     function addCommonLiftAndStairs(baseY, floorH, layer, opts = {}) {
       const hasStairsUp = opts.hasStairsUp !== false;
-      const hasCutoutGuard = opts.hasCutoutGuard === true;
 
-      // 1. Structural 4.2'x4.3' Compact MRL Lift Shaft (SE of Core: x=-16.4..-12.2, z=-6.5..-2.2) — Doors Face NORTH into Wide Lobby!
-      addBox(-16.4, baseY, -6.5, -12.2, baseY + floorH, -2.2, '#2c3542', layer, { solid: true });
+      // 1. Structural 4.2'x4.3' Compact MRL Lift Shaft (SE of Lobby: x=-14.0..-9.8, z=-6.5..-2.2) — Doors Face NORTH into Wide 7.6 ft Lobby!
+      // Sits 3.4 FULL FEET EAST of the Stairs (x=-17.4) — ZERO LIFT BLOCKING EITHER UP OR DOWN STAIR EXIT!
+      addBox(-14.0, baseY, -6.5, -9.8, baseY + floorH, -2.2, '#2c3542', layer, { solid: true });
       // Dark Granite Architrave Portal Frame on North Lobby Face (z=-6.74..-6.48)
-      addBox(-16.05, baseY, -6.74, -15.60, baseY + 7.75, -6.48, '#1e293b', layer);
-      addBox(-13.00, baseY, -6.74, -12.55, baseY + 7.75, -6.48, '#1e293b', layer);
-      addBox(-16.05, baseY + 7.30, -6.74, -12.55, baseY + 7.75, -6.48, '#1e293b', layer);
+      addBox(-13.65, baseY, -6.74, -13.20, baseY + 7.75, -6.48, '#1e293b', layer);
+      addBox(-10.60, baseY, -6.74, -10.15, baseY + 7.75, -6.48, '#1e293b', layer);
+      addBox(-13.65, baseY + 7.30, -6.74, -10.15, baseY + 7.75, -6.48, '#1e293b', layer);
       // Stainless Floor Sill Track
-      addBox(-15.65, baseY, -6.80, -12.95, baseY + 0.08, -6.48, '#cbd5e1', layer, { car: true });
-      // Recessed Brushed-Stainless Bi-Parting Split Elevator Doors (opening cleanly into the 4.6 ft North Lobby!)
-      addBox(-15.60, baseY + 0.08, -6.68, -14.34, baseY + 7.30, -6.52, '#94a3b8', layer, { car: true });
-      addBox(-14.26, baseY + 0.08, -6.68, -13.00, baseY + 7.30, -6.52, '#94a3b8', layer, { car: true });
+      addBox(-13.25, baseY, -6.80, -10.55, baseY + 0.08, -6.48, '#cbd5e1', layer, { car: true });
+      // Recessed Brushed-Stainless Bi-Parting Split Elevator Doors
+      addBox(-13.20, baseY + 0.08, -6.68, -11.94, baseY + 7.30, -6.52, '#94a3b8', layer, { car: true });
+      addBox(-11.86, baseY + 0.08, -6.68, -10.60, baseY + 7.30, -6.52, '#94a3b8', layer, { car: true });
       // Dark Center Door Seam & Slim Tinted Vision Glass Slits
-      addBox(-14.34, baseY + 0.08, -6.66, -14.26, baseY + 7.30, -6.50, '#0f172a', layer);
-      addBox(-14.80, baseY + 4.15, -6.71, -14.56, baseY + 6.35, -6.65, '#1e3a5f', layer, { car: true });
-      addBox(-14.04, baseY + 4.15, -6.71, -13.80, baseY + 6.35, -6.65, '#1e3a5f', layer, { car: true });
+      addBox(-11.94, baseY + 0.08, -6.66, -11.86, baseY + 7.30, -6.50, '#0f172a', layer);
+      addBox(-12.40, baseY + 4.15, -6.71, -12.16, baseY + 6.35, -6.65, '#1e3a5f', layer, { car: true });
+      addBox(-11.64, baseY + 4.15, -6.71, -11.40, baseY + 6.35, -6.65, '#1e3a5f', layer, { car: true });
       // Brushed Stainless Bottom Kickplates
-      addBox(-15.58, baseY + 0.10, -6.71, -14.36, baseY + 0.65, -6.66, '#cbd5e1', layer, { car: true });
-      addBox(-14.24, baseY + 0.10, -6.71, -13.02, baseY + 0.65, -6.66, '#cbd5e1', layer, { car: true });
+      addBox(-13.18, baseY + 0.10, -6.71, -11.96, baseY + 0.65, -6.66, '#cbd5e1', layer, { car: true });
+      addBox(-11.84, baseY + 0.10, -6.71, -10.62, baseY + 0.65, -6.66, '#cbd5e1', layer, { car: true });
       // Illuminated Digital LED Floor Indicator Panel above Lift Lintel
-      addBox(-15.05, baseY + 7.92, -6.74, -13.55, baseY + 8.55, -6.48, '#0f172a', layer);
-      addBox(-14.65, baseY + 8.08, -6.77, -13.95, baseY + 8.38, -6.72, '#38bdf8', layer, { emissive: true });
+      addBox(-12.65, baseY + 7.92, -6.74, -11.15, baseY + 8.55, -6.48, '#0f172a', layer);
+      addBox(-12.25, baseY + 8.08, -6.77, -11.55, baseY + 8.38, -6.72, '#38bdf8', layer, { emissive: true });
       // Wall-Mounted Stainless Call Button Plate beside Lift (with Glowing UP & DOWN LEDs)
-      addBox(-16.38, baseY + 3.55, -6.72, -16.08, baseY + 4.65, -6.48, '#cbd5e1', layer, { car: true });
-      addBox(-16.29, baseY + 4.18, -6.76, -16.17, baseY + 4.38, -6.71, '#22c55e', layer, { emissive: true });
-      addBox(-16.29, baseY + 3.82, -6.76, -16.17, baseY + 4.02, -6.71, '#f59e0b', layer, { emissive: true });
+      addBox(-13.98, baseY + 3.55, -6.72, -13.68, baseY + 4.65, -6.48, '#cbd5e1', layer, { car: true });
+      addBox(-13.89, baseY + 4.18, -6.76, -13.77, baseY + 4.38, -6.71, '#22c55e', layer, { emissive: true });
+      addBox(-13.89, baseY + 3.82, -6.76, -13.77, baseY + 4.02, -6.71, '#f59e0b', layer, { emissive: true });
 
-      // 2. Solid Concrete & Dark-Granite Common Staircase (Climbs EAST->WEST: x=-16.6 -> -22.8, z=-6.15..-2.35)
-      // Arrives cleanly on the WIDE 3.0 ft Unobstructed West Landing (x=-25.8..-22.8) — ZERO Lift Blockage!
+      // 2. TRUE 2-Flight U-Shaped Dog-Leg Concrete & Dark-Granite Staircase (x=-25.8..-17.4, z=-11.1..-2.3)
+      // Flight 1 (South, 3.9 ft wide): Climbs EAST->WEST from wide 3.4 ft open landing (x=-17.4) to sunlit 3.0 ft West Mid-Landing (x=-22.8)
+      // West Mid-Landing (x=-25.8..-22.8, 3.0 ft x 8.8 ft at half-height +5.0 ft)
+      // Flight 2 (North, 3.9 ft wide): Climbs WEST->EAST from x=-22.8 back to x=-17.4 directly into the WIDE 7.6 ft Lift Lobby!
       if (hasStairsUp) {
-        const steps = 13;
-        const rise = floorH / steps;
-        const run = 6.2 / steps;
-        for (let s = 0; s < steps; s++) {
-          const sx1 = -16.6 - s * run;
-          const sx0 = sx1 - run - 0.04;
-          const topY = baseY + (s + 1) * rise;
-          // Continuous solid concrete step body & sloped waist soffit (ZERO floating gaps!)
-          const botY = Math.max(baseY, topY - 1.55);
-          addBox(sx0, botY, -6.15, sx1, topY - 0.12, -2.35, '#e2ddd3', layer);
-          // Polished Dark Granite Tread with crisp nosing
-          addBox(sx0, topY - 0.12, -6.18, sx1 + 0.05, topY, -2.35, '#334155', layer, { car: true });
-          // Solid Side Stringer Curb on North Lobby Side
-          addBox(sx0, botY, -6.22, sx1, topY + 0.18, -6.04, '#d6cfc2', layer);
-          // Brushed Stainless Steel Baluster Posts & Continuous Handrail Segments (kept clear on steps 0-1 for wide entry!)
-          if (s >= 2) {
-            if (s % 2 === 0 || s === steps - 1) {
-              addBox(sx0 + 0.16, topY, -6.16, sx0 + 0.26, topY + 3.05, -6.06, '#94a3b8', layer, { car: true });
-            }
-            addBox(sx0 - 0.06, topY + 2.95, -6.20, sx1 + 0.06, topY + 3.12, -6.02, '#cbd5e1', layer, { car: true });
-          }
-        }
-        // Subtle solid collider blocking walking directly into the elevated middle of the stairs from Lobby
-        colliders[layer].push({ x0: -22.8, z0: -6.25, x1: -18.6, z1: -2.3 });
-      }
+        const stepsPerFlight = 7;
+        const midY = baseY + floorH * 0.50;
+        const rise1 = (midY - baseY) / stepsPerFlight;
+        const rise2 = (baseY + floorH - midY) / stepsPerFlight;
+        const run = 5.4 / stepsPerFlight; // 9.25" comfortable treads!
 
-      // 3. Sleek Safety Glass & Brushed-Steel Guardrail Protecting Stairwell Floor Cutout (x=-22.8..-18.6, z=-6.25)
-      // Leaves BOTH the 3.0 ft West Top Landing (x=-25.8..-22.8) AND East Bottom Entry (x=-18.6..-16.4) 100% OPEN!
-      if (hasCutoutGuard) {
-        addBox(-22.8, baseY + 0.08, -6.26, -18.6, baseY + 3.25, -6.14, '#88c5e0', layer, { glass: true, solid: true });
-        addBox(-22.85, baseY + 3.22, -6.32, -18.55, baseY + 3.38, -6.08, '#cbd5e1', layer, { car: true });
-        for (const px of [-22.8, -20.7, -18.6]) {
-          addBox(px - 0.08, baseY, -6.30, px + 0.08, baseY + 3.32, -6.10, '#64748b', layer, { car: true });
+        // Flight 1 (South: z=-6.35..-2.35, climbs West from x=-17.4 -> -22.8)
+        for (let s = 0; s < stepsPerFlight; s++) {
+          const sx1 = -17.4 - s * run;
+          const sx0 = sx1 - run - 0.04;
+          const topY = baseY + (s + 1) * rise1;
+          const botY = Math.max(baseY, topY - 1.35);
+          addBox(sx0, botY, -6.35, sx1, topY - 0.12, -2.35, '#e2ddd3', layer);
+          addBox(sx0, topY - 0.12, -6.38, sx1 + 0.05, topY, -2.35, '#334155', layer, { car: true });
+          // Center stairwell stainless handrail & balusters on North edge of Flight 1 (z=-6.38)
+          if (s % 2 === 0 || s === stepsPerFlight - 1) {
+            addBox(sx0 + 0.16, topY, -6.42, sx0 + 0.26, topY + 2.95, -6.32, '#94a3b8', layer, { car: true });
+          }
+          addBox(sx0 - 0.05, topY + 2.86, -6.45, sx1 + 0.05, topY + 3.02, -6.29, '#cbd5e1', layer, { car: true });
         }
+
+        // Solid Sunlit 3.0 ft x 8.8 ft West Mid-Landing (x=-25.8..-22.8, z=-11.1..-2.3, at half-height midY!)
+        addBox(-25.8, midY - 0.65, -11.1, -22.75, midY - 0.10, -2.3, '#e2ddd3', layer);
+        addBox(-25.8, midY - 0.10, -11.1, -22.75, midY, -2.3, '#cfd4d9', layer, { tile: true });
+        // Mid-landing safety glass & steel rail across center gap
+        addBox(-22.85, midY, -7.05, -22.72, midY + 3.0, -6.35, '#88c5e0', layer, { glass: true });
+        addBox(-22.88, midY + 2.95, -7.08, -22.68, midY + 3.10, -6.32, '#cbd5e1', layer, { car: true });
+
+        // Flight 2 (North: z=-11.05..-7.05, climbs East from x=-22.8 -> -17.4 directly onto the 7.6 ft Lift Lobby above!)
+        for (let s = 0; s < stepsPerFlight; s++) {
+          const sx0 = -22.8 + s * run;
+          const sx1 = sx0 + run + 0.04;
+          const topY = midY + (s + 1) * rise2;
+          const botY = Math.max(midY - 0.55, topY - 1.35);
+          addBox(sx0, botY, -11.05, sx1, topY - 0.12, -7.05, '#e2ddd3', layer);
+          addBox(sx0 - 0.05, topY - 0.12, -11.05, sx1, topY, -7.02, '#334155', layer, { car: true });
+          // Center stairwell stainless handrail & balusters on South edge of Flight 2 (z=-7.02)
+          if (s % 2 === 0 || s === stepsPerFlight - 1) {
+            addBox(sx0 + 0.16, topY, -7.08, sx0 + 0.26, topY + 2.95, -6.98, '#94a3b8', layer, { car: true });
+          }
+          addBox(sx0 - 0.05, topY + 2.86, -7.11, sx1 + 0.05, topY + 3.02, -6.95, '#cbd5e1', layer, { car: true });
+        }
+
+        // Sleek stainless center divider post & glass panel separating Flight 1 (Down/Up) and Flight 2 (Arriving) at x=-17.4
+        addBox(-17.48, baseY, -7.05, -17.34, baseY + 3.25, -6.35, '#88c5e0', layer, { glass: true });
+        addBox(-17.50, baseY + 3.20, -7.08, -17.32, baseY + 3.36, -6.32, '#cbd5e1', layer, { car: true });
+        // Flat-floor manual walk safety collider for stairwell tower opening (x=-25.8..-17.5)
+        colliders[layer].push({ x0: -25.8, z0: -11.1, x1: -17.5, z1: -2.3 });
       }
     }
 
@@ -1275,19 +1291,19 @@
       addBox(-26.5, 0.5, -11.75, 22, 1.0, 11.75, '#b6b2a8', 1, { tile: true });
       for (const cx of [-26.3, -10.8, 5.2, 21.0]) {
         for (const cz of [-11.55, -1.6, 10.6]) {
-          // Align the NW stairwell corner RCC column cleanly flush with the Stilt Lobby South wall so the lobby walkway stays wide open!
-          const px = (cx === -10.8 && cz === -1.6) ? -12.6 : cx;
+          // Align the NW stairwell corner RCC column cleanly flush inside the Stilt Lobby SE corner so the lobby walkway stays wide open!
+          const px = (cx === -10.8 && cz === -1.6) ? -10.6 : cx;
           const pz = (cx === -10.8 && cz === -1.6) ? -2.6 : cz;
           addBox(px, 1.0, pz, px + 1.1, 10.0, pz + 1.1, C_STUCCO, 1, { solid: true });
         }
       }
-      // Parking bays (generous 2.9 ft clear walkable lobby apron East of NW Lift Lobby!)
-      addBox(6.0, 1.01, -10.5, 20.2, 1.05, -2.5, '#9aa3ad', 1);
-      addBox(6.0, 1.02, -10.5, 6.5, 1.06, -2.5, C_A_ACCENT, 1);
-      addBox(-9.5, 1.01, -10.5, 4.4, 1.05, -2.5, '#9aa3ad', 1);
-      addBox(6.0, 1.01, 2.5, 20.2, 1.05, 10.2, '#9aa3ad', 1);
-      addBox(6.0, 1.02, 2.5, 6.5, 1.06, 10.2, C_B_ACCENT, 1);
-      addBox(-9.5, 1.01, 2.5, 4.4, 1.05, 10.2, '#9aa3ad', 1);
+      // Parking bays (generous 2.5 ft clear walkable lobby apron East of NW Lift Lobby!)
+      addBox(7.5, 1.01, -10.5, 21.5, 1.05, -2.5, '#9aa3ad', 1);
+      addBox(7.5, 1.02, -10.5, 8.0, 1.06, -2.5, C_A_ACCENT, 1);
+      addBox(-7.4, 1.01, -10.5, 6.4, 1.05, -2.5, '#9aa3ad', 1);
+      addBox(7.5, 1.01, 2.5, 21.5, 1.05, 10.2, '#9aa3ad', 1);
+      addBox(7.5, 1.02, 2.5, 8.0, 1.06, 10.2, C_B_ACCENT, 1);
+      addBox(-7.4, 1.01, 2.5, 6.4, 1.05, 10.2, '#9aa3ad', 1);
 
       function addCar(cx, cz, bodyHex) {
         const y = 1.05;
@@ -1304,10 +1320,10 @@
         addBox(cx + 6.75, y + 1.7, cz - 2.3, cx + 6.95, y + 2.3, cz - 1.3, '#fef9c3', 1, { emissive: true });
         addBox(cx + 6.75, y + 1.7, cz + 1.3, cx + 6.95, y + 2.3, cz + 2.3, '#fef9c3', 1, { emissive: true });
       }
-      addCar(13.0, -6.5, '#3b6ea5');
-      addCar(-2.5, -6.5, '#cbd5e1');
-      addCar(13.0, 6.4, '#2f7a68');
-      addCar(-2.5, 6.4, '#475569');
+      addCar(14.5, -6.5, '#3b6ea5');
+      addCar(-0.5, -6.5, '#cbd5e1');
+      addCar(14.5, 6.4, '#2f7a68');
+      addCar(-0.5, 6.4, '#475569');
 
       // NE Sump & Borewell + EV chargers
       addBox(23.5, 0.5, -11.5, 27.5, 0.85, -7.0, '#64748b', 1);
@@ -1315,17 +1331,17 @@
       addBox(5.1, 3.8, -11.9, 5.9, 5.4, -11.5, '#22c55e', 1, { emissive: true });
       addBox(5.1, 3.8, 11.7, 5.9, 5.4, 12.1, '#22c55e', 1, { emissive: true });
 
-      // Stilt NW Enclosed Architectural Lift & Staircase Lobby (x=-26.0..-12.2, z=-11.4..-2.1)
-      addBox(-26.0, 1.0, -11.4, -12.2, 1.32, -2.1, '#cfd4d9', 1, { tile: true }); // Raised granite lobby floor
-      addBox(-26.2, 1.0, -2.35, -12.2, 10.0, -2.05, C_STUCCO, 1, { solid: true }); // Clean South lobby partition wall
-      addWindowWallAtX(-26.3, -25.8, 1.0, -11.4, -2.1, [[-5.6, -2.6, 2.5, 7.8]], 9.0, C_STUCCO, 1); // West stairwell window
-      addWindowWallAtZ(-11.45, -11.05, 1.0, -26.0, -12.2, [[-22.0, -15.5, 2.5, 7.8]], 9.0, C_STUCCO, 1); // Wide North lobby window
-      // Sleek East Charcoal & Glass Lobby Entrance Archway (4.2 ft WIDE open walk-in straight into North Lift Lobby!)
-      addBox(-12.45, 1.0, -11.4, -12.10, 10.0, -10.7, C_CHARCOAL, 1, { solid: true });
-      addBox(-12.45, 8.2, -10.7, -12.10, 10.0, -6.5,  C_CHARCOAL, 1);
-      addCommonLiftAndStairs(1.32, 9.36, 1, { hasStairsUp: true, hasCutoutGuard: false });
-      addBox(-19.5, 9.65, -9.2, -18.5, 9.9, -8.2, C_WARM_LAMP, 1, { emissive: true }); // Lobby ceiling light
-      addBox(-14.5, 9.65, -9.2, -13.5, 9.9, -8.2, C_WARM_LAMP, 1, { emissive: true }); // Lift front light
+      // Stilt NW Enclosed Architectural Lift & 2-Flight Dog-Leg Staircase Lobby (x=-26.0..-9.8, z=-11.4..-2.1)
+      addBox(-26.0, 1.0, -11.4, -9.8, 1.32, -2.1, '#cfd4d9', 1, { tile: true }); // Raised granite lobby floor
+      addBox(-26.2, 1.0, -2.35, -9.8, 10.0, -2.05, C_STUCCO, 1, { solid: true }); // Clean South lobby partition wall
+      addWindowWallAtX(-26.3, -25.8, 1.0, -11.4, -2.1, [[-9.6, -3.6, 2.5, 7.8]], 9.0, C_STUCCO, 1); // Wide sunlit West stairwell window
+      addWindowWallAtZ(-11.45, -11.05, 1.0, -26.0, -9.8, [[-16.4, -11.2, 2.5, 7.8]], 9.0, C_STUCCO, 1); // Bright North lobby window
+      // Sleek East Charcoal Lobby Entrance Archway (4.2 ft WIDE open walk-in straight into North Lift Lobby!)
+      addBox(-10.05, 1.0, -11.4, -9.70, 10.0, -10.7, C_CHARCOAL, 1, { solid: true });
+      addBox(-10.05, 8.2, -10.7, -9.70, 10.0, -6.5,  C_CHARCOAL, 1);
+      addCommonLiftAndStairs(1.32, 9.36, 1, { hasStairsUp: true });
+      addBox(-16.0, 9.65, -9.2, -15.0, 9.9, -8.2, C_WARM_LAMP, 1, { emissive: true }); // Landing light
+      addBox(-12.2, 9.65, -9.2, -11.2, 9.9, -8.2, C_WARM_LAMP, 1, { emissive: true }); // Lift front light
       for (const lx of [-2, 14]) addBox(lx - 0.8, 9.65, -0.8, lx + 0.8, 9.9, 0.8, C_WARM_LAMP, 1, { emissive: true });
 
       // ---- HELPER: BUILD ONE COMPLETE REALISTIC 4BHK DUPLEX ----
@@ -1342,15 +1358,15 @@
         // Textured Interior Vitrified Tiles + Wood Balcony Deck (with Stairwell Cutout!)
         addSlabWithStairCutout(-25.8, 21.5, -11.1, 11.1, y1 + 0.6, y1 + 0.68, tileCol, lowerLayer, { tile: true });
         addBox(21.5, y1 + 0.58, -11.4, 25.8, y1 + 0.68, 11.4, C_WOOD_LT, lowerLayer, { wood: true });
-        // Distinct Marble-Grey Tile in NW Common Lift Lobby & East/West Stair Landings
-        addSlabWithStairCutout(-25.8, -12.0, -11.1, -2.2, y1 + 0.68, y1 + 0.72, '#cfd4d9', lowerLayer, { tile: true });
+        // Distinct Marble-Grey Tile in NW Common Lift Lobby & Open 3.4 ft Stair Landing (x=-17.4..-9.8)
+        addSlabWithStairCutout(-25.8, -9.8, -11.1, -2.2, y1 + 0.68, y1 + 0.72, '#cfd4d9', lowerLayer, { tile: true });
 
         // Exterior Walls with Real UPVC Daylight Windows on West Stairwell, North & South!
         addWindowWallAtX(-26.5, -25.8, y1 + 0.6, -11.75, 11.75, [
-          [-5.6, -2.6, 2.2, 7.8]    // West Common Stairwell Daylight Window!
+          [-9.6, -3.6, 2.2, 7.8]    // Tall Wide Sunlit West Dog-Leg Stairwell Window!
         ], wH, C_STUCCO, lowerLayer);
         addWindowWallAtZ(-11.75, -11.1, y1 + 0.6, -26.5, 22.0, [
-          [-18.5, -14.0, 3.0, 7.6], // Lift Lobby Window
+          [-16.4, -11.4, 3.0, 7.6], // Bright Lift Lobby North Window
           [-3.0, 4.5, 2.2, 8.2],    // Tall North Atrium Daylight Window!
           [8.8, 13.2, 2.4, 7.6],    // North Living Window
           [16.5, 20.0, 3.5, 7.4]    // NE Pooja Window
@@ -1391,20 +1407,20 @@
         addBox(22.8, y1 + 0.7, -6.5, 24.4, y1 + 2.0, -5.2, C_WOOD_LT, lowerLayer);
         addBox(22.6, y1 + 0.7, 5.5, 24.8, y1 + 2.3, 7.4, '#78716c', lowerLayer);
 
-        // ---- NW COMMON LIFT & STAIRCASE CORE + GRAND MAIN ENTRANCE DOOR ----
-        addCommonLiftAndStairs(y1 + 0.68, 9.98, lowerLayer, { hasStairsUp: true, hasCutoutGuard: true });
-        // Wall separating Common Core from SW Parents Bedroom (z = -2.2)
-        addBox(-25.8, y1 + 0.6, -2.4, -11.2, y1 + wH, -1.95, C_WALL_INT, lowerLayer, { solid: true });
-        // MAIN ENTRANCE WALL (x = -12.0, z = -11.1..-2.2) with GRAND DOUBLE-LEAF TEAK MAIN DOOR (clear of Lift Shaft at z=-6.5)!
-        addDoorWallAtX(-12.0, y1 + 0.6, -11.1, -2.2, -10.4, -6.8, wH, C_WALL_INT, lowerLayer, {
+        // ---- NW COMMON 2-FLIGHT DOG-LEG STAIRCASE & SIDE LIFT CORE + GRAND MAIN ENTRANCE DOOR (x=-9.8) ----
+        addCommonLiftAndStairs(y1 + 0.68, 9.98, lowerLayer, { hasStairsUp: true });
+        // Wall separating Common Core from SW Parents Bedroom & Hall (z = -2.2, x = -25.8..-9.8)
+        addBox(-25.8, y1 + 0.6, -2.4, -9.8, y1 + wH, -1.95, C_WALL_INT, lowerLayer, { solid: true });
+        // MAIN ENTRANCE WALL (x = -9.8, z = -11.1..-2.2) with GRAND DOUBLE-LEAF TEAK MAIN DOOR (clear of Lift Shaft at z=-6.5)!
+        addDoorWallAtX(-9.8, y1 + 0.6, -11.1, -2.2, -10.4, -6.8, wH, C_WALL_INT, lowerLayer, {
           thick: 0.6, doorH: 7.8, frameCol: '#4a2912', doorCol: C_TEAK, doubleLeaf: true, swingDir: 1
         });
         // Lobby Decorative Accent Nameplate Centered Above Main Door & Warm Flanking Sconces!
-        addBox(-12.36, y1 + 8.55, -9.6, -12.24, y1 + 9.20, -7.6, accentHex, lowerLayer);
-        addBox(-12.38, y1 + 5.5, -10.9, -12.25, y1 + 6.4, -10.55, C_WARM_LAMP, lowerLayer, { emissive: true });
-        addBox(-12.38, y1 + 5.5, -6.78, -12.25, y1 + 6.4, -6.54, C_WARM_LAMP, lowerLayer, { emissive: true });
+        addBox(-10.16, y1 + 8.55, -9.6, -10.04, y1 + 9.20, -7.6, accentHex, lowerLayer);
+        addBox(-10.18, y1 + 5.5, -10.9, -10.05, y1 + 6.4, -10.55, C_WARM_LAMP, lowerLayer, { emissive: true });
+        addBox(-10.18, y1 + 5.5, -6.78, -10.05, y1 + 6.4, -6.54, C_WARM_LAMP, lowerLayer, { emissive: true });
         // Welcome Mat right outside Main Entrance Door
-        addBox(-13.6, y1 + 0.72, -9.8, -12.3, y1 + 0.78, -7.4, '#78716c', lowerLayer);
+        addBox(-11.4, y1 + 0.72, -9.8, -10.1, y1 + 0.78, -7.4, '#78716c', lowerLayer);
 
         // ---- INTERIOR WALLS WITH REAL FRAMED DOORWAYS ----
         // SW Parents Suite East Wall (x = -11.2) with framed doorway at z = -1.6..+1.8!
@@ -1425,9 +1441,9 @@
         addBox(14.8, y1 + 0.6, -5.9, 21.4, y1 + wH, -5.45, C_WALL_INT, lowerLayer, { solid: true });
 
         // ---- LOWER FLOOR FURNITURE & WIDE-OPEN ARCHITECTURE ----
-        // Foyer Console & Framed Wall Art flush on North wall (leaving 6.5 ft wide unobstructed corridor!)
-        addBox(-10.5, y1 + 0.7, -11.0, -5.8, y1 + 3.1, -9.8, C_WOOD, lowerLayer, { wood: true });
-        addBox(-9.8, y1 + 4.1, -11.05, -6.4, y1 + 6.9, -10.85, accentHex, lowerLayer);
+        // Foyer Console & Framed Wall Art flush on North wall (cleanly East of Main Door at x=-9.8!)
+        addBox(-8.8, y1 + 0.7, -11.0, -5.0, y1 + 3.1, -9.8, C_WOOD, lowerLayer, { wood: true });
+        addBox(-8.4, y1 + 4.1, -11.05, -5.4, y1 + 6.9, -10.85, accentHex, lowerLayer);
 
         // SCULPTURAL VASTU CLOCKWISE L-SHAPED DUPLEX STAIRCASE (Compact 3.2 ft flights -> gives Kitchen extra space!)
         // Flight 1 (x = -7.45..-4.25, climbs South from z = 3.2 -> z = 8.4, y = 0.7 -> 5.3)
@@ -1540,7 +1556,7 @@
         addBox(5.5, y2, -11.75, 22.0, y2 + 0.6, 11.75, C_SLAB, upperLayer);     // East Wing (Bro 2 Suite + Bed 4)
         // Interior Tiles & Wood Balcony Deck
         addSlabWithStairCutout(-25.8, -10.8, -11.1, 11.1, y2 + 0.6, y2 + 0.68, tileCol, upperLayer, { tile: true });
-        addSlabWithStairCutout(-25.8, -12.0, -11.1, -2.2, y2 + 0.68, y2 + 0.72, '#cfd4d9', upperLayer, { tile: true });
+        addSlabWithStairCutout(-25.8, -9.8, -11.1, -2.2, y2 + 0.68, y2 + 0.72, '#cfd4d9', upperLayer, { tile: true });
         addBox(-10.8, y2 + 0.6, -11.1, -4.5, y2 + 0.68, 2.0, tileCol, upperLayer, { tile: true });
         addBox(-4.5, y2 + 0.6, -4.2, 5.5, y2 + 0.68, 2.0, tileCol, upperLayer, { tile: true });
         addBox(-4.2, y2 + 0.6, 2.0, 7.3, y2 + 0.68, 11.1, tileCol, upperLayer, { tile: true });
@@ -1560,12 +1576,12 @@
         addBox(-4.35, y2 + 0.6, 2.0, -4.15, y2 + 3.8, 11.0, C_GLASS, upperLayer, { glass: true, solid: true });
         addBox(-7.5, y2 + 0.6, 1.9, -4.2, y2 + 3.8, 2.1, C_GLASS, upperLayer, { glass: true, solid: true });
 
-        // Exterior Walls (Upper Floor) with Real UPVC Windows including West Stairwell Window!
+        // Exterior Walls (Upper Floor) with Real UPVC Windows including Tall Wide West Stairwell Window!
         addWindowWallAtX(-26.5, -25.8, y2 + 0.6, -11.75, 11.75, [
-          [-5.6, -2.6, 2.2, 7.8]    // West Common Stairwell Daylight Window!
+          [-9.6, -3.6, 2.2, 7.8]    // Tall Wide Sunlit West Dog-Leg Stairwell Window!
         ], wH, C_STUCCO, upperLayer);
         addWindowWallAtZ(-11.75, -11.1, y2 + 0.6, -26.5, 22.0, [
-          [-18.5, -14.0, 3.0, 7.6],
+          [-16.4, -11.4, 3.0, 7.6],
           [-3.0, 4.5, 1.5, 8.0],    // Upper Atrium Window!
           [6.6, 8.8, 5.2, 7.5],     // Bed 4 Outside West Attached Bath Exhaust Window (West of NE Pooja!)
           [11.8, 16.8, 2.8, 7.5]    // Bed 4 Wide North Study Window
@@ -1592,10 +1608,10 @@
         addBox(25.5, y2 + 0.5, 11.2, 26.1, y2 + 4.0, 11.75, C_CHARCOAL, upperLayer, { solid: true });
         addBox(25.85, y2 + 0.05, -11.75, 26.1, y2 + 0.5, 11.75, accentHex, upperLayer);
 
-        // NW Lift Core & Complete Common Stairs + Secondary Key-Card Entry Door on Upper Floor
-        addCommonLiftAndStairs(y2 + 0.68, 9.98, upperLayer, { hasStairsUp: true, hasCutoutGuard: true });
-        addBox(-25.8, y2 + 0.6, -2.4, -11.2, y2 + wH, -1.95, C_WALL_INT, upperLayer, { solid: true });
-        addDoorWallAtX(-12.0, y2 + 0.6, -11.1, -2.2, -10.0, -6.8, wH, C_WALL_INT, upperLayer, {
+        // NW Lift Core & True 2-Flight Dog-Leg Common Stairs + Secondary Key-Card Entry Door on Upper Floor (x=-9.8)
+        addCommonLiftAndStairs(y2 + 0.68, 9.98, upperLayer, { hasStairsUp: true });
+        addBox(-25.8, y2 + 0.6, -2.4, -9.8, y2 + wH, -1.95, C_WALL_INT, upperLayer, { solid: true });
+        addDoorWallAtX(-9.8, y2 + 0.6, -11.1, -2.2, -10.2, -6.8, wH, C_WALL_INT, upperLayer, {
           thick: 0.55, doorH: 7.6, frameCol: '#4a2912', doorCol: C_TEAK, swingDir: 1
         });
 
@@ -1686,26 +1702,26 @@
       addBox(25.3, 50.6, 11.0, 26.0, 54.8, 11.75, C_CHARCOAL, 6);
       addBox(25.3, 54.2, -11.75, 26.0, 54.8, 11.75, C_CHARCOAL, 6);
 
-      // Realistic 2-Tier Lift Overrun Headroom (SE of Core, aligned directly over Lift Shaft) + Enclosed Staircase Mumty with Terrace Exit Door!
-      // Lift Overrun / MRL Machine Room (x=-16.4..-12.0, z=-6.6..-2.0, taller + louver vents + tank pedestal)
-      addBox(-16.4, 50.7, -6.6, -12.0, 60.4, -2.0, '#334155', 6, { solid: true });
-      addBox(-16.7, 60.4, -6.9, -11.7, 61.0, -1.7, C_CHARCOAL, 6);
-      for (let lv = 0; lv < 4; lv++) addBox(-15.5, 57.6 + lv * 0.45, -6.72, -13.0, 57.82 + lv * 0.45, -6.58, '#94a3b8', 6, { car: true });
-      // Staircase Mumty Enclosure (x=-26.2..-11.8, z=-11.4..-2.0) with Real East Terrace Exit Doorway & Sunlit Windows!
-      addWindowWallAtX(-26.2, -25.6, 50.7, -11.4, -2.0, [[-5.6, -2.6, 2.4, 6.8]], 7.8, C_STUCCO, 6);
-      addWindowWallAtZ(-11.4, -10.9, 50.7, -26.0, -11.8, [[-22.0, -15.5, 2.8, 6.8]], 7.8, C_STUCCO, 6);
-      addBox(-26.2, 50.7, -2.5, -16.4, 58.5, -2.0, C_STUCCO, 6, { solid: true }); // South Mumty wall West of Lift
-      // East Mumty Wall with REAL FRAMED TERRACE EXIT DOOR (z=-10.3..-7.1) opening straight from North Mumty corridor onto Shared Terrace!
-      addDoorWallAtX(-12.0, 50.7, -11.4, -6.6, -10.3, -7.1, 7.8, C_STUCCO, 6, {
+      // Realistic 2-Tier Lift Overrun Headroom (SE of Core x=-14.0..-9.8) + Enclosed 2-Flight Staircase Mumty with Terrace Exit Door!
+      // Lift Overrun / MRL Machine Room (x=-14.0..-9.8, z=-6.6..-2.0, taller + louver vents + tank pedestal)
+      addBox(-14.0, 50.7, -6.6, -9.8, 60.4, -2.0, '#334155', 6, { solid: true });
+      addBox(-14.3, 60.4, -6.9, -9.5, 61.0, -1.7, C_CHARCOAL, 6);
+      for (let lv = 0; lv < 4; lv++) addBox(-13.1, 57.6 + lv * 0.45, -6.72, -10.6, 57.82 + lv * 0.45, -6.58, '#94a3b8', 6, { car: true });
+      // Staircase Mumty Enclosure (x=-26.2..-9.6, z=-11.4..-2.0) with Real East Terrace Exit Doorway & Sunlit Windows!
+      addWindowWallAtX(-26.2, -25.6, 50.7, -11.4, -2.0, [[-9.6, -3.6, 2.4, 6.8]], 7.8, C_STUCCO, 6);
+      addWindowWallAtZ(-11.4, -10.9, 50.7, -26.0, -9.6, [[-16.4, -11.4, 2.8, 6.8]], 7.8, C_STUCCO, 6);
+      addBox(-26.2, 50.7, -2.5, -14.0, 58.5, -2.0, C_STUCCO, 6, { solid: true }); // South Mumty wall West of Lift
+      // East Mumty Wall with REAL FRAMED TERRACE EXIT DOOR (x=-9.8, z=-10.3..-7.1) opening straight onto Shared Terrace!
+      addDoorWallAtX(-9.8, 50.7, -11.4, -6.6, -10.3, -7.1, 7.8, C_STUCCO, 6, {
         thick: 0.55, doorH: 7.2, frameCol: '#334155', doorCol: C_TEAK, swingDir: 1
       });
-      addBox(-11.72, 56.2, -10.9, -11.55, 57.0, -10.5, C_WARM_LAMP, 6, { emissive: true }); // Terrace exit porch light
-      addBox(-26.5, 58.5, -11.7, -11.4, 59.1, -1.7, C_CHARCOAL, 6); // Mumty roof coping slab
-      // Safety glass parapet around the top of the 4th-floor stairwell inside Mumty
-      addBox(-22.8, 50.7, -6.25, -18.6, 53.9, -6.12, C_GLASS, 6, { glass: true, solid: true });
-      addBox(-22.85, 53.85, -6.30, -18.55, 54.02, -6.08, '#cbd5e1', 6, { car: true });
+      addBox(-9.52, 56.2, -10.9, -9.35, 57.0, -10.5, C_WARM_LAMP, 6, { emissive: true }); // Terrace exit porch light
+      addBox(-26.5, 58.5, -11.7, -9.4, 59.1, -1.7, C_CHARCOAL, 6); // Mumty roof coping slab
+      // Safety glass parapet protecting South half of 4th-floor stairwell drop inside Mumty (North half arrives smoothly!)
+      addBox(-17.48, 50.7, -7.05, -17.34, 53.9, -2.35, C_GLASS, 6, { glass: true, solid: true });
+      addBox(-17.50, 53.85, -7.08, -17.32, 54.02, -2.32, '#cbd5e1', 6, { car: true });
       // Dual Overhead Water Tanks neatly seated on the Mumty & Lift Roof
-      addBox(-15.8, 61.0, -5.8, -12.6, 64.6, -2.6, '#e2e8f0', 6);
+      addBox(-13.4, 61.0, -5.8, -10.2, 64.6, -2.6, '#e2e8f0', 6);
       addBox(-24.2, 59.1, -9.8, -19.8, 63.2, -5.6, '#e2e8f0', 6);
 
       // Solar Panel Array
@@ -2740,11 +2756,11 @@
       mmCtx.textAlign = "center";
       mmCtx.fillStyle = isLightTheme ? "#1e293b" : "#e2e8f0";
       const labels = (layer === 2 || layer === 4)
-        ? [["Stairs", -21.0, -4.4], ["Lift", -14.3, -4.4], ["Door", -12.0, -8.5], ["Hall", -4.0, -7.8], ["Living", 15.0, 2.0], ["Pooja", 18.0, -8.3], ["Kitchen", 1.2, 7.2], ["Bath", -23.6, 7.6], ["Parents", -16.4, 4.8], ["Stairs", -6.5, 7.5]]
+        ? [["Stairs", -21.6, -6.6], ["Lift", -11.9, -4.4], ["Door", -9.8, -8.6], ["Hall", -4.0, -7.8], ["Living", 15.0, 2.0], ["Pooja", 18.0, -8.3], ["Kitchen", 1.2, 7.2], ["Bath", -23.6, 7.6], ["Parents", -16.4, 4.8], ["Stairs", -6.5, 7.5]]
         : (layer === 3 || layer === 5)
-        ? [["Stairs", -21.0, -4.4], ["Lift", -14.3, -4.4], ["Open", 0.5, -7.5], ["Bath", -23.6, 7.6], ["Master 1", -16.4, 4.8], ["Lounge", -0.5, 5.5], ["Bath", 5.2, 8.2], ["Master 2", 15.2, 5.2], ["Bath", 7.8, -8.2], ["Bed 4", 16.0, -5.2]]
+        ? [["Stairs", -21.6, -6.6], ["Lift", -11.9, -4.4], ["Open", 0.5, -7.5], ["Bath", -23.6, 7.6], ["Master 1", -16.4, 4.8], ["Lounge", -0.5, 5.5], ["Bath", 5.2, 8.2], ["Master 2", 15.2, 5.2], ["Bath", 7.8, -8.2], ["Bed 4", 16.0, -5.2]]
         : layer === 1
-        ? [["Stairs", -21.0, -4.4], ["Lift", -14.3, -4.4], ["Cars (2)", 4.0, -6.5], ["Cars (2)", 4.0, 6.5], ["Gate →", 23.0, 0.0]]
+        ? [["Stairs", -21.6, -6.6], ["Lift", -11.9, -4.4], ["Cars (2)", 6.5, -6.5], ["Cars (2)", 6.5, 6.5], ["Gate →", 23.0, 0.0]]
         : [["Solar Panels", -16.0, 5.5], ["Pergola Seating", 12.0, 0.0]];
       for (const [txt, lx, lz] of labels) {
         const [mx, mz] = worldToMM(lx, lz);
