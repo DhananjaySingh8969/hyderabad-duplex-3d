@@ -2535,10 +2535,13 @@
       }
       if (state.anim && (state.anim.type === "dissolve" || state.anim.type === "fade_in")) {
         if (state.anim.type === "dissolve" && !state.anim.swapped) {
+          state.mode = "walk";
+          state.orbitStory = false;
           state.walkPos = [...state.anim.destPos];
           state.walkYaw = state.anim.destYaw;
           state.walkPitch = state.anim.destPitch;
           updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+          syncModeButtons();
         }
         state.anim = null;
       }
