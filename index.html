@@ -49,14 +49,15 @@
       padding: 8px 10px; background: var(--card); border-bottom: 1px solid var(--border);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; }
     .brand-emoji {
       width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #059669);
       display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
     }
+    .brand-text { min-width: 0; }
     .brand-title { font-size: 13.5px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; color: var(--muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    @media (max-width: 480px) { .brand-sub { display: none; } }
+    @media (max-width: 520px) { .brand-text { display: none; } }
 
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .seg { display: flex; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 2px; }
@@ -131,16 +132,20 @@
       box-shadow: 0 10px 28px rgba(0,0,0,0.32); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     #orbit-caption { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-    .orbit-row { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
+    .orbit-row { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
     .orbit-row::-webkit-scrollbar { display: none; }
     .slice-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--fg);
-      font-size: 12.5px; font-weight: 700; padding: 9px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+      font-size: 12px; font-weight: 700; padding: 8px 9px; border-radius: 9px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .slice-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .rooms-pill {
-      border: 0; background: var(--emerald); color: #fff; font-size: 12.5px; font-weight: 700;
-      padding: 9px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap; margin-left: auto;
+      border: 0; background: var(--emerald); color: #fff; font-size: 12px; font-weight: 700;
+      padding: 8px 10px; border-radius: 9px; cursor: pointer; white-space: nowrap; margin-left: auto; flex-shrink: 0;
+    }
+    @media (max-width: 420px) {
+      .slice-btn { font-size: 11.5px; padding: 8px 7px; }
+      .rooms-pill { font-size: 11.5px; padding: 8px 8px; }
     }
 
     /* Inside Home Plain-English Story & Big Thumb Navigation Card */
@@ -286,9 +291,9 @@
 <body>
   <div id="app">
     <header>
-      <div class="brand">
+      <div id="brand-home" class="brand" title="House Summary">
         <div class="brand-emoji">🏠</div>
-        <div>
+        <div class="brand-text">
           <h1 class="brand-title">30×60 Twin Duplex</h1>
           <p class="brand-sub">Hyderabad • 2 Identical 4BHK Homes</p>
         </div>
@@ -361,12 +366,12 @@
       <div id="orbit-dock">
         <div id="orbit-caption"></div>
         <div class="orbit-row">
-          <button data-slice="6" class="slice-btn active">Full House</button>
+          <button data-slice="6" class="slice-btn active">Full</button>
           <button data-slice="1" class="slice-btn">Parking</button>
-          <button data-slice="2" class="slice-btn">1st Fl</button>
-          <button data-slice="3" class="slice-btn">2nd Fl</button>
-          <button data-slice="4" class="slice-btn">3rd Fl</button>
-          <button data-slice="5" class="slice-btn">4th Fl</button>
+          <button data-slice="2" class="slice-btn">1st</button>
+          <button data-slice="3" class="slice-btn">2nd</button>
+          <button data-slice="4" class="slice-btn">3rd</button>
+          <button data-slice="5" class="slice-btn">4th</button>
           <button id="btn-open-rooms" class="rooms-pill">📋 Rooms</button>
         </div>
       </div>
@@ -626,7 +631,7 @@
         label: "Lift Lobby & Main Teak Door",
         floor: "1st Floor • Main Entrance",
         story: "Step out of the 4-person lift right to your grand double teakwood front door, with brass handles and warm entryway lights.",
-        layer: 2, pos: [-17.2, 15.8, -8.3], yaw: 0.0, pitch: -0.02, roomId: "a_entrance"
+        layer: 2, pos: [-18.2, 15.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "a_entrance"
       },
       {
         icon: "✨", group: "Lower Floor",
@@ -640,7 +645,7 @@
         label: "Grand East Living Room",
         floor: "1st Floor • Living Area",
         story: "Bright, spacious Living Room with L-shaped sofa, wall TV console, ceiling fan, and wide open sliding glass doors to the front balcony.",
-        layer: 2, pos: [12.8, 15.8, -1.8], yaw: 0.52, pitch: -0.04, roomId: "a_living"
+        layer: 2, pos: [7.6, 15.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "a_living"
       },
       {
         icon: "🌅", group: "Lower Floor",
@@ -710,7 +715,7 @@
         label: "Upper Duplex Living (3rd Floor)",
         floor: "3rd Floor • Identical 2nd Home",
         story: "The 3rd & 4th floor duplex is 100% identical to Floors 1 & 2 (decided by lottery)—with even higher breezy views over the 40 ft road!",
-        layer: 4, pos: [12.8, 35.8, -1.8], yaw: 0.45, pitch: -0.05, roomId: "b_living"
+        layer: 4, pos: [7.6, 35.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "b_living"
       },
       {
         icon: "☀️", group: "Roof",
@@ -1895,10 +1900,12 @@
       let eye, lookTarget;
       if (state.mode === 'orbit') {
         const cp = Math.cos(state.pitch);
+        const portraitPad = aspect < 0.9 ? (1 + (0.9 - aspect) * 0.72) : 1.0;
+        const effDist = state.dist * portraitPad;
         eye = [
-          state.target[0] + state.dist * cp * Math.cos(state.yaw),
-          state.target[1] + state.dist * Math.sin(state.pitch),
-          state.target[2] + state.dist * cp * Math.sin(state.yaw)
+          state.target[0] + effDist * cp * Math.cos(state.yaw),
+          state.target[1] + effDist * Math.sin(state.pitch),
+          state.target[2] + effDist * cp * Math.sin(state.yaw)
         ];
         lookTarget = state.target;
       } else {
@@ -2360,6 +2367,7 @@
       showToast("👆 Swipe with 1 finger to rotate • Tap any floor below to look inside");
     };
     document.getElementById("btn-show-summary").onclick = () => { closeSheets(); welcomeModal.classList.remove("hidden"); };
+    document.getElementById("brand-home").onclick = () => { closeSheets(); stopAutoTour(); welcomeModal.classList.remove("hidden"); };
 
     document.getElementById("btn-mode-orbit").onclick = () => {
       closeSheets(); welcomeModal.classList.add("hidden"); stopAutoTour();
@@ -2571,7 +2579,11 @@
       prevT = now;
       resize();
 
-      const desiredFov = state.mode === "walk" ? 1.18 : (Math.PI / 4);
+      const aspectNow = canvas.width / Math.max(1, canvas.height);
+      const portraitBoost = aspectNow < 1.0 ? (1.0 - aspectNow) : 0.0;
+      const desiredFov = state.mode === "walk"
+        ? Math.min(1.46, 1.18 + portraitBoost * 0.56)
+        : Math.min(0.95, (Math.PI / 4) + portraitBoost * 0.34);
       state.fov += (desiredFov - state.fov) * (1 - Math.exp(-8 * dt));
       state.explodeAmt += ((state.exploded ? 1 : 0) - state.explodeAmt) * (1 - Math.exp(-7 * dt));
 
@@ -2726,10 +2738,11 @@
 
       // Project labels & floor rings
       const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      const isOutdoorsWalk = state.mode === "walk" && (state.walkPos[0] > 21.6 || state.walkPos[1] < 10 || state.walkPos[1] > 50);
       const sunClip = M4.transformVec4(mvp, [tp.orbPos[0], tp.orbPos[1] + 14, tp.orbPos[2], 1]);
-      if (sunClip[3] > 0.5) {
+      if ((state.mode === "orbit" || isOutdoorsWalk) && sunClip[3] > 0.5) {
         const sx = (sunClip[0] / sunClip[3] * 0.5 + 0.5) * cw, sy = (-sunClip[1] / sunClip[3] * 0.5 + 0.5) * ch;
-        if (sx > 15 && sx < cw - 15 && sy > 15 && sy < ch - 110) {
+        if (sx > 70 && sx < cw - 70 && sy > 18 && sy < ch - 130) {
           sunTagEl.style.display = "flex"; sunTagEl.style.left = sx.toFixed(1) + "px"; sunTagEl.style.top = sy.toFixed(1) + "px";
           sunTagEl.textContent = `${tp.isNight ? "🌙" : "☀️"} ${tp.dirLabel} • ${tp.timeLabel}`;
         } else sunTagEl.style.display = "none";
@@ -2740,7 +2753,7 @@
         const cClip = M4.transformVec4(mvp, [cp.pos[0], cp.pos[1], cp.pos[2], 1]);
         if (cClip[3] <= 0.5) { el.style.display = "none"; continue; }
         const sx = (cClip[0] / cClip[3] * 0.5 + 0.5) * cw, sy = (-cClip[1] / cClip[3] * 0.5 + 0.5) * ch;
-        if (sx < 20 || sx > cw - 20 || sy < 20 || sy > ch - 110) { el.style.display = "none"; continue; }
+        if (sx < 64 || sx > cw - 64 || sy < 24 || sy > ch - 135) { el.style.display = "none"; continue; }
         el.style.display = "flex"; el.style.left = sx.toFixed(1) + "px"; el.style.top = sy.toFixed(1) + "px";
       }
 
