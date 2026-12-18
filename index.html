@@ -1090,13 +1090,15 @@
         addBox(-7.6, y1 + 5.5, 2.2, -7.45, y1 + 9.2, 8.4, C_GLASS, lowerLayer, { glass: true });
         addBox(-4.4, y1 + 2.5, 3.2, -4.25, y1 + 6.5, 8.4, C_GLASS, lowerLayer, { glass: true });
 
-        // Guest Powder Toilet tucked discreetly under high Flight 2 (x = -10.9..-7.6, z = 2.0..5.8)
-        addBox(-10.9, y1 + 0.68, 2.0, -7.6, y1 + 0.73, 5.8, C_TILE_BATH, lowerLayer, { tile: true });
-        addBox(-10.9, y1 + 0.6, 5.6, -7.6, y1 + 6.6, 5.9, C_WALL_INT, lowerLayer, { solid: true });
-        addBox(-10.9, y1 + 0.6, 1.9, -7.6, y1 + 7.6, 2.2, C_WALL_INT, lowerLayer, { solid: true });
-        addDoorWallAtX(-7.6, y1 + 0.6, 2.0, 5.8, 2.5, 4.9, 6.8, C_WALL_INT, lowerLayer, { doorH: 6.4, swingDir: -1 });
-        addBox(-10.6, y1 + 0.7, 4.0, -9.1, y1 + 2.4, 5.5, '#f1f5f9', lowerLayer);
-        addBox(-10.6, y1 + 0.7, 2.3, -9.5, y1 + 3.0, 3.6, '#e2e8f0', lowerLayer);
+        // Guest Powder Toilet tucked cleanly under high Flight 2 (x = -10.9..-7.6, z = 2.0..6.0)
+        // East wall against Flight 1 is SOLID; doorway opens NORTH (z = 2.05) into completely open hall — ZERO stair conflict!
+        addBox(-10.9, y1 + 0.68, 2.0, -7.6, y1 + 0.73, 6.0, C_TILE_BATH, lowerLayer, { tile: true });
+        addBox(-10.9, y1 + 0.6, 5.75, -7.6, y1 + 6.4, 6.05, C_WALL_INT, lowerLayer, { solid: true }); // South back wall
+        addBox(-7.75, y1 + 0.6, 2.0, -7.45, y1 + 7.2, 6.0, C_WALL_INT, lowerLayer, { solid: true });  // Solid East wall separating cleanly from Flight 1!
+        addDoorWallAtZ(2.05, y1 + 0.6, -10.9, -7.6, -10.4, -8.0, 8.6, C_WALL_INT, lowerLayer, { doorH: 7.2, swingDir: 1 }); // Unobstructed North entrance!
+        addBox(-10.4, y1 + 0.7, 4.3, -8.8, y1 + 2.4, 5.7, '#f1f5f9', lowerLayer);  // Powder WC (South wall)
+        addBox(-8.9, y1 + 0.7, 2.7, -7.8, y1 + 3.0, 4.0, '#e2e8f0', lowerLayer);   // Corner Vanity Basin (East wall)
+        addBox(-7.92, y1 + 3.4, 2.8, -7.78, y1 + 5.6, 3.9, '#93c5fd', lowerLayer, { car: true }); // Mirror
 
         // Grand Living Room (East Front, x = 7.65..21.4): Contact Shadows + L-Sofa, Rug, Coffee Table, TV Feature Wall
         addShadowPad(9.0, y1 + 0.7, 3.4, 18.6, 6.6, lowerLayer);
@@ -2592,7 +2594,8 @@
         const curLayer = getCurrentWalkLayer();
         // Smooth wall-sliding collision + Walkable Clockwise South L-Shaped Duplex Staircase!
         const inStairZone = (nextX >= -10.8 && nextX <= -4.2 && nextZ >= 2.0 && nextZ <= 11.0 && curLayer >= 2 && curLayer <= 5);
-        if (inStairZone && !(nextX < -7.5 && nextZ < 6.0 && (curLayer === 2 || curLayer === 4))) {
+        const insideLowerPowder = (nextX < -7.5 && nextZ < 6.1 && ((curLayer === 2 && state.walkPos[1] < 18.2) || (curLayer === 4 && state.walkPos[1] < 38.2)));
+        if (inStairZone && !insideLowerPowder) {
           state.walkPos[0] = nextX;
           state.walkPos[2] = nextZ;
           const baseEye = curLayer <= 3 ? 15.8 : 35.8;
