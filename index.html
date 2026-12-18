@@ -151,9 +151,31 @@
     /* Inside Home Plain-English Story & Big Thumb Navigation Card */
     #story-card {
       position: absolute; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
-      z-index: 25; width: calc(100% - 16px); max-width: 520px; border-radius: 18px;
-      background: var(--card); border: 1px solid var(--border); padding: 12px 14px;
+      z-index: 25; width: calc(100% - 16px); max-width: 520px; border-radius: 18px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); padding: 14px 14px 12px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.38); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .story-prog {
+      position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
+      background: rgba(148, 163, 184, 0.22); overflow: hidden;
+    }
+    #story-prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      transition: opacity 0.25s ease;
+    }
+    /* Silky Cinematic Cross-Dissolve Veil for Floor & Closed-Room Transitions */
+    #tour-veil {
+      position: absolute; inset: 0; z-index: 20; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; padding-bottom: 130px;
+      background: rgba(11, 17, 29, 0.90); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+    }
+    #tour-veil-pill {
+      padding: 11px 20px; border-radius: 999px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 14px; font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45); letter-spacing: 0.01em; text-align: center;
+      max-width: calc(100% - 36px);
     }
     .story-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     #story-step { font-size: 11px; font-weight: 700; color: #10b981; text-transform: uppercase; letter-spacing: 0.03em; }
@@ -312,6 +334,7 @@
     <main>
       <canvas id="gl-canvas"></canvas>
       <div id="pins-layer"></div>
+      <div id="tour-veil"><div id="tour-veil-pill"></div></div>
       <div id="gesture-toast"></div>
 
       <!-- Plain-English Welcome Summary Card -->
@@ -378,6 +401,7 @@
 
       <!-- Inside Home Plain-English Story & Big Thumb Navigation Card -->
       <div id="story-card" class="hidden">
+        <div class="story-prog"><div id="story-prog-fill"></div></div>
         <div class="story-top">
           <span id="story-step">2 / 15 • 1st Floor</span>
           <div class="story-mini-btns">
@@ -617,114 +641,153 @@
       }
     ];
 
-    // Guided Plain-English Tour Stops (14 crystal-clear stops anyone can tap Next through!)
+    // Guided Plain-English Tour Stops (15 crystal-clear stops with curated single-sweep gimbal pans!)
     const WALK_SPOTS = [
       {
         icon: "🚗", group: "Parking",
         label: "Ground Parking (4 Cars)",
         floor: "Ground Level (Stilt)",
         story: "Drive straight in from the 40 ft East road. Fits 4 full-size cars (2 each) + bikes + EV charging, with the lift & stairs at the back.",
-        layer: 1, pos: [24.0, 5.8, 0.0], yaw: Math.PI, pitch: 0.0, roomId: "stilt"
+        transitLabel: "🚗 Ground Level • Covered 4-Car Parking",
+        layer: 1, pos: [24.2, 5.8, 0.0], yaw: Math.PI, pitch: -0.04, roomId: "stilt",
+        pan: { yawFrom: 2.76, yawTo: 3.48, pitchFrom: -0.04, pitchTo: -0.04, dwell: 4.6 }
       },
       {
         icon: "🚪", group: "Lower Floor",
         label: "Lift Lobby & Main Teak Door",
         floor: "1st Floor • Main Entrance",
         story: "Step out of the 4-person lift right to your grand double teakwood front door, with brass handles and warm entryway lights.",
-        layer: 2, pos: [-18.2, 15.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "a_entrance"
+        transitLabel: "⬆️ Taking Lift Up to 1st Floor…",
+        layer: 2, pos: [-18.2, 15.8, -8.4], yaw: 0.0, pitch: -0.02, roomId: "a_entrance",
+        pan: { yawFrom: -0.18, yawTo: 0.14, pitchFrom: -0.02, pitchTo: -0.02, dwell: 4.2 }
       },
       {
         icon: "✨", group: "Lower Floor",
         label: "Open Foyer & 20 ft High Ceiling",
         floor: "1st Floor • Entry Hall",
         story: "Walk inside to an open 33-foot sunlit view—soaring 20 ft double-height ceiling with chandelier overhead and zero stairs blocking the door.",
-        layer: 2, pos: [-7.5, 15.8, -7.8], yaw: 0.14, pitch: 0.08, roomId: "a_entrance"
+        transitLabel: "✨ Entering Main Hall…",
+        layer: 2, pos: [-7.5, 15.8, -7.8], yaw: 0.12, pitch: 0.08, roomId: "a_entrance",
+        pan: { yawFrom: -0.08, yawTo: 0.22, pitchFrom: 0.22, pitchTo: -0.02, dwell: 4.6 }
       },
       {
         icon: "🛋️", group: "Lower Floor",
         label: "Grand East Living Room",
         floor: "1st Floor • Living Area",
         story: "Bright, spacious Living Room with L-shaped sofa, wall TV console, ceiling fan, and wide open sliding glass doors to the front balcony.",
-        layer: 2, pos: [7.6, 15.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "a_living"
+        transitLabel: "🛋️ Grand East Living Room",
+        layer: 2, pos: [7.6, 15.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "a_living",
+        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 5.0 }
       },
       {
         icon: "🌅", group: "Lower Floor",
         label: "East Front Balcony (Morning Sun)",
         floor: "1st Floor • 4 ft Wide Balcony",
         story: "Step outside onto your 4 ft wide wood-deck balcony facing the 40 ft East road—perfect for morning chai in fresh sunrise light!",
-        layer: 2, pos: [23.6, 15.8, 1.2], yaw: 0.0, pitch: -0.03, roomId: "a_living"
+        transitLabel: "🌅 Stepping onto East Balcony…",
+        layer: 2, pos: [23.6, 15.8, 1.2], yaw: 0.0, pitch: -0.04, roomId: "a_living",
+        pan: { yawFrom: -0.52, yawTo: 0.52, pitchFrom: -0.04, pitchTo: -0.04, dwell: 4.5 }
       },
       {
         icon: "🪔", group: "Lower Floor",
         label: "North-East Pooja Room",
         floor: "1st Floor • NE Corner",
         story: "Peaceful, dedicated North-East Pooja mandir alcove bathed in East morning light, with no bathroom above it (100% Vastu).",
-        layer: 2, pos: [12.5, 15.8, -8.2], yaw: 0.0, pitch: -0.03, roomId: "a_living"
+        transitLabel: "🪔 North-East Pooja Room (100% Vastu)",
+        layer: 2, pos: [12.5, 15.8, -8.2], yaw: -0.04, pitch: -0.03, roomId: "a_living",
+        pan: { yawFrom: -0.26, yawTo: 0.16, pitchFrom: -0.02, pitchTo: -0.04, dwell: 4.3 }
       },
       {
         icon: "🍽️", group: "Lower Floor",
         label: "Dining Area & Breakfast Bar",
         floor: "1st Floor • Center Hall",
         story: "6-seater dining area positioned cleanly off the entrance path right next to the open kitchen breakfast bar and discreet under-stair guest toilet.",
-        layer: 2, pos: [1.0, 15.8, -5.2], yaw: 1.48, pitch: -0.06, roomId: "a_kitchen"
+        transitLabel: "🍽️ Dining Area & Breakfast Bar",
+        layer: 2, pos: [1.0, 15.8, -5.2], yaw: 1.48, pitch: -0.07, roomId: "a_kitchen",
+        pan: { yawFrom: 1.06, yawTo: 1.96, pitchFrom: -0.07, pitchTo: -0.07, dwell: 4.8 }
       },
       {
         icon: "🍳", group: "Lower Floor",
         label: "Big Family Kitchen (11.5 × 8.7 ft)",
         floor: "1st Floor • South-East Corner",
         story: "Spacious ~100 sq ft open kitchen with a wide 6.9 ft floor so 2–3 people can cook together, big 6 ft window, chimney, tall pantry & fridge.",
-        layer: 2, pos: [1.2, 15.8, 6.2], yaw: 0.52, pitch: -0.06, roomId: "a_kitchen"
+        transitLabel: "🍳 Big Family Kitchen (11.5 × 8.7 ft)",
+        layer: 2, pos: [-0.8, 15.8, 4.4], yaw: 0.56, pitch: -0.08, roomId: "a_kitchen",
+        pan: { yawFrom: -0.06, yawTo: 1.24, pitchFrom: -0.07, pitchTo: -0.09, dwell: 5.0 }
       },
       {
         icon: "🛏️", group: "Lower Floor",
         label: "Parents Bedroom + Attached Bath",
         floor: "1st Floor • Bedroom 1 (SW)",
         story: "Zero stairs for parents! King bed, wall TV, 3-door modular wardrobe, South window, and senior-friendly private attached bathroom.",
-        layer: 2, pos: [-14.8, 15.8, 1.2], yaw: 2.88, pitch: -0.05, roomId: "a_guest"
+        transitLabel: "🛏️ 1st Floor • Parents Bedroom + Bath",
+        layer: 2, pos: [-15.2, 15.8, 0.8], yaw: 2.55, pitch: -0.06, roomId: "a_guest",
+        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
       },
       {
         icon: "🪴", group: "Upper Floor",
         label: "Upstairs Family Lounge & Balcony View",
         floor: "2nd Floor • Top of Stairs",
         story: "Climb the wooden duplex stairs to a cozy family hangout lounge looking right down over the glass railing into the 20 ft entrance hall.",
-        layer: 3, pos: [-0.2, 25.8, 3.6], yaw: -1.55, pitch: -0.14, roomId: "a_master"
+        transitLabel: "🪜 Going Upstairs to 2nd Floor…",
+        layer: 3, pos: [0.2, 25.8, 2.8], yaw: -1.57, pitch: -0.12, roomId: "a_master",
+        pan: { yawFrom: -2.02, yawTo: -1.12, pitchFrom: -0.17, pitchTo: -0.06, dwell: 4.8 }
       },
       {
         icon: "🛏️", group: "Upper Floor",
         label: "Master Bedroom 1 + Attached Bath",
         floor: "2nd Floor • Bedroom 2 (SW)",
         story: "Spacious South-West Master Suite with King bed flush against the wall, 3-door floor-to-ceiling wardrobe, TV, and private attached bathroom.",
-        layer: 3, pos: [-14.8, 25.8, 1.2], yaw: 2.88, pitch: -0.05, roomId: "a_master"
+        transitLabel: "🛏️ 2nd Floor • Master Bedroom 1",
+        layer: 3, pos: [-15.2, 25.8, 0.8], yaw: 2.55, pitch: -0.06, roomId: "a_master",
+        pan: { yawFrom: 3.10, yawTo: 1.72, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
       },
       {
         icon: "🛏️", group: "Upper Floor",
         label: "Master Bedroom 2 + Attached Bath",
         floor: "2nd Floor • Bedroom 3 (SE)",
         story: "Equally spacious East-facing Master Suite with King bed, 3-door wardrobe, TV, private attached bathroom, and direct balcony access.",
-        layer: 3, pos: [10.4, 25.8, 2.2], yaw: 0.68, pitch: -0.05, roomId: "a_master"
+        transitLabel: "🛏️ 2nd Floor • Master Bedroom 2",
+        layer: 3, pos: [9.6, 25.8, 3.2], yaw: 0.42, pitch: -0.06, roomId: "a_master",
+        pan: { yawFrom: -0.14, yawTo: 0.92, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
       },
       {
         icon: "📚", group: "Upper Floor",
         label: "4th Bedroom (Kids/Guest) + Bath",
         floor: "2nd Floor • Bedroom 4 (NE)",
         story: "Complete 4th bedroom with full bed, study desk under the bright North window, 2-door wardrobe, balcony access, and private attached bath.",
-        layer: 3, pos: [10.4, 25.8, -3.5], yaw: -0.35, pitch: -0.05, roomId: "a_master"
+        transitLabel: "📚 2nd Floor • 4th Bedroom + Bath",
+        layer: 3, pos: [10.4, 25.8, -3.4], yaw: -0.48, pitch: -0.06, roomId: "a_master",
+        pan: { yawFrom: -0.96, yawTo: -0.04, pitchFrom: -0.05, pitchTo: -0.07, dwell: 5.0 }
       },
       {
         icon: "🏢", group: "Upper Duplex",
         label: "Upper Duplex Living (3rd Floor)",
         floor: "3rd Floor • Identical 2nd Home",
         story: "The 3rd & 4th floor duplex is 100% identical to Floors 1 & 2 (decided by lottery)—with even higher breezy views over the 40 ft road!",
-        layer: 4, pos: [7.6, 35.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "b_living"
+        transitLabel: "⬆️ Taking Lift to Identical 3rd Floor Duplex…",
+        layer: 4, pos: [7.6, 35.8, -4.4], yaw: 0.34, pitch: -0.06, roomId: "b_living",
+        pan: { yawFrom: -0.06, yawTo: 0.68, pitchFrom: -0.05, pitchTo: -0.08, dwell: 4.8 }
       },
       {
         icon: "☀️", group: "Roof",
         label: "Shared Open Terrace & Solar",
         floor: "Roof Level • +50 ft",
         story: "100% shared terrace with heat-reflective cool roof tiles (keeps 4th floor cool in summer), solar panels, and shaded pergola seating.",
-        layer: 6, pos: [15.5, 55.8, 0.0], yaw: Math.PI, pitch: -0.05, roomId: "terrace"
+        transitLabel: "☀️ Going Up to Shared Terrace (+50 ft)…",
+        layer: 6, pos: [18.0, 55.8, -2.0], yaw: 3.05, pitch: -0.05, roomId: "terrace",
+        pan: { yawFrom: 2.66, yawTo: 3.44, pitchFrom: -0.05, pitchTo: -0.05, dwell: 5.0 }
       }
     ];
+
+    // Real Open-Doorway Walking Paths (100% collision-free continuous walks between open connected rooms!)
+    const TOUR_PATHS = {
+      "1->2": [[-18.2, 15.8, -8.4], [-12.0, 15.8, -8.4], [-7.5, 15.8, -7.8]],
+      "2->3": [[-7.5, 15.8, -7.8], [0.5, 15.8, -6.4], [7.6, 15.8, -4.4]],
+      "3->4": [[7.6, 15.8, -4.4], [13.2, 15.8, -2.9], [19.6, 15.8, -2.4], [20.0, 15.8, 1.2], [23.6, 15.8, 1.2]],
+      "5->6": [[12.5, 15.8, -8.2], [6.5, 15.8, -7.0], [1.0, 15.8, -5.2]],
+      "6->7": [[1.0, 15.8, -5.2], [-3.8, 15.8, -5.2], [-3.6, 15.8, -0.2], [-1.8, 15.8, 2.4], [-0.8, 15.8, 4.4]]
+    };
 
     // 3. GEOMETRY & COLLISION BUILDER (With Real Doorways, Lintels & Windows!)
     // Vertex format (10 floats): pos(3), normal(3), color(3), matFlag(1)
@@ -1930,11 +1993,69 @@
     // =========================================================================
     // 7. SIMPLE, NON-TECHNICAL MOBILE NAVIGATION & GUIDED STORY TOUR
     // =========================================================================
-    const welcomeModal = document.getElementById("welcome-modal");
-    const roomsSheet   = document.getElementById("rooms-sheet");
-    const optsSheet    = document.getElementById("opts-sheet");
-    const toastEl      = document.getElementById("gesture-toast");
+    const welcomeModal  = document.getElementById("welcome-modal");
+    const roomsSheet    = document.getElementById("rooms-sheet");
+    const optsSheet     = document.getElementById("opts-sheet");
+    const toastEl       = document.getElementById("gesture-toast");
+    const tourVeil      = document.getElementById("tour-veil");
+    const tourVeilPill  = document.getElementById("tour-veil-pill");
+    const storyProgFill = document.getElementById("story-prog-fill");
     let toastTimer = null;
+
+    function smootherstep(u) {
+      const c = Math.max(0, Math.min(1, u));
+      return c * c * c * (c * (c * 6 - 15) + 10);
+    }
+
+    function buildSmoothPath(pts) {
+      // Subdivide polyline corners with Chaikin smoothing so walking turns feel like a real Steadicam gimbal!
+      let cur = pts.map(p => [...p]);
+      for (let iter = 0; iter < 2; iter++) {
+        if (cur.length < 3) break;
+        const next = [cur[0]];
+        for (let i = 0; i < cur.length - 1; i++) {
+          const a = cur[i], b = cur[i + 1];
+          if (i > 0) next.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25, a[2] * 0.75 + b[2] * 0.25]);
+          if (i < cur.length - 2) next.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75, a[2] * 0.25 + b[2] * 0.75]);
+        }
+        next.push(cur[cur.length - 1]);
+        cur = next;
+      }
+      const cum = [0];
+      let total = 0;
+      for (let i = 1; i < cur.length; i++) {
+        total += Math.hypot(cur[i][0] - cur[i - 1][0], cur[i][1] - cur[i - 1][1], cur[i][2] - cur[i - 1][2]);
+        cum.push(total);
+      }
+      return { pts: cur, cum, total: Math.max(0.01, total) };
+    }
+
+    function samplePath(pathObj, u) {
+      const cu = Math.max(0, Math.min(1, u));
+      const getPt = (frac) => {
+        const target = Math.max(0, Math.min(1, frac)) * pathObj.total;
+        const { pts, cum } = pathObj;
+        let i = 0;
+        while (i < cum.length - 2 && cum[i + 1] < target) i++;
+        const segLen = Math.max(1e-5, cum[i + 1] - cum[i]);
+        const localT = (target - cum[i]) / segLen;
+        const a = pts[i], b = pts[i + 1];
+        return [a[0] + (b[0] - a[0]) * localT, a[1] + (b[1] - a[1]) * localT, a[2] + (b[2] - a[2]) * localT];
+      };
+      const pos = getPt(cu);
+      const ahead = getPt(Math.min(1, cu + 0.12));
+      const behind = getPt(Math.max(0, cu - 0.04));
+      const yaw = Math.atan2(ahead[2] - behind[2], ahead[0] - behind[0]);
+      return { pos, yaw };
+    }
+
+    function getOpenWalkPath(fromIdx, toIdx) {
+      const fwd = TOUR_PATHS[`${fromIdx}->${toIdx}`];
+      if (fwd) return fwd;
+      const rev = TOUR_PATHS[`${toIdx}->${fromIdx}`];
+      if (rev) return [...rev].reverse();
+      return null;
+    }
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -1970,7 +2091,9 @@
       document.getElementById("story-desc").textContent = spot.story;
     }
 
-    function glideToWalkSpot(spotIdx, keepLook = false) {
+    function glideToWalkSpot(spotIdx, keepLook = false, opts = {}) {
+      const prevIdx = state.walkSpotIdx;
+      const wasWalking = state.mode === "walk";
       const idx = (spotIdx + WALK_SPOTS.length) % WALK_SPOTS.length;
       const spot = WALK_SPOTS[idx];
       state.walkSpotIdx = idx;
@@ -1978,23 +2101,77 @@
       state.exploded = false;
       if (state.sliceLayer < 6) setSlice(6);
       state.walkVel = [0, 0, 0];
+      state.autoPauseT = 0;
+      storyProgFill.style.width = "0%";
       syncModeButtons();
       syncToggles();
       document.getElementById("inspector-card").classList.add("hidden");
       state.selectedRoom = ROOMS.find(r => r.id === spot.roomId) || null;
-      updateWalkHud(spot, idx);
 
-      const destYaw = keepLook ? state.walkYaw : spot.yaw;
-      const destPitch = keepLook ? state.walkPitch : spot.pitch;
-      state.targetWalkYaw = destYaw;
-      state.targetWalkPitch = destPitch;
+      // In auto-tour, land cleanly on the start angle of the room's smooth single-direction gimbal pan!
+      const usePanStart = state.autoTour && !keepLook && spot.pan;
+      const destYaw   = keepLook ? state.walkYaw   : (usePanStart ? spot.pan.yawFrom   : spot.yaw);
+      const destPitch = keepLook ? state.walkPitch : (usePanStart ? spot.pan.pitchFrom : spot.pitch);
 
-      const dist3d = Math.hypot(spot.pos[0] - state.walkPos[0], spot.pos[1] - state.walkPos[1], spot.pos[2] - state.walkPos[2]);
-      const dur = Math.max(0.45, Math.min(1.05, 0.38 + dist3d * 0.014));
+      // Same spot (e.g. tapping Auto while already standing in this room): smooth short settle to pan start, no veil!
+      if (wasWalking && prevIdx === idx && !opts.instant) {
+        updateWalkHud(spot, idx);
+        tourVeil.style.opacity = "0";
+        state.anim = {
+          type: "walk", t: 0, dur: 0.48,
+          from: { pos: [...state.walkPos], yaw: state.walkYaw, pitch: state.walkPitch },
+          to: { pos: [...spot.pos], yaw: destYaw, pitch: destPitch }
+        };
+        return;
+      }
+
+      // Instant jump (e.g., entering Inside mode from Outside / Start Guided Tour) with a soft fade-in—NEVER fly through walls!
+      if (opts.instant || !wasWalking) {
+        updateWalkHud(spot, idx);
+        state.walkPos = [...spot.pos];
+        state.walkYaw = destYaw;
+        state.walkPitch = destPitch;
+        state.targetWalkYaw = destYaw;
+        state.targetWalkPitch = destPitch;
+        tourVeilPill.textContent = spot.transitLabel || `${spot.icon} ${spot.label}`;
+        tourVeil.style.opacity = "1";
+        state.anim = { type: "fade_in", t: 0, dur: 0.42 };
+        return;
+      }
+
+      // Check if there is a real collision-free open-doorway walking path between these two spots!
+      const openPts = getOpenWalkPath(prevIdx, idx);
+      const closeEnough = Math.hypot(state.walkPos[0] - WALK_SPOTS[prevIdx].pos[0], state.walkPos[2] - WALK_SPOTS[prevIdx].pos[2]) < 3.5;
+      if (openPts && closeEnough) {
+        updateWalkHud(spot, idx);
+        tourVeil.style.opacity = "0";
+        const fullPts = [state.walkPos, ...openPts.slice(1)];
+        const pathObj = buildSmoothPath(fullPts);
+        const walkSpeed = state.autoTour ? 6.8 : 11.5; // Calm steady walking pace during auto-tour!
+        const dur = Math.max(state.autoTour ? 1.75 : 0.95, Math.min(state.autoTour ? 3.1 : 1.75, pathObj.total / walkSpeed));
+        state.anim = {
+          type: "walk_path", t: 0, dur,
+          path: pathObj,
+          fromYaw: state.walkYaw, fromPitch: state.walkPitch,
+          toYaw: destYaw, toPitch: destPitch
+        };
+        return;
+      }
+
+      // Otherwise (floor change or closed bedroom door): silky cinematic cross-dissolve — ZERO wall clipping!
+      const isFloorChange = WALK_SPOTS[prevIdx].layer !== spot.layer;
+      const customLabel = (prevIdx === WALK_SPOTS.length - 1 && idx === 0)
+        ? "🔄 Restarting Tour from Ground Parking…"
+        : (spot.transitLabel || `${spot.icon} ${spot.label}`);
+      tourVeilPill.textContent = customLabel;
       state.anim = {
-        type: "walk", t: 0, dur,
-        from: { pos: [...state.walkPos], yaw: state.walkYaw, pitch: state.walkPitch },
-        to: { pos: [...spot.pos], yaw: destYaw, pitch: destPitch }
+        type: "dissolve", t: 0,
+        dur: isFloorChange ? 0.82 : 0.58,
+        swapped: false,
+        destIdx: idx,
+        destSpot: spot,
+        destPos: [...spot.pos],
+        destYaw, destPitch
       };
     }
 
@@ -2074,22 +2251,20 @@
       state.autoTour = true;
       state.autoPauseT = 0;
       syncAutoTourBtns();
-      glideToWalkSpot(0, false);
-      showToast("👆 Swipe with 1 finger to look around anytime");
+      glideToWalkSpot(0, false, { instant: true });
+      showToast("✨ Guided tour playing • Swipe anytime to pause & look around");
     }
 
     function toggleAutoTour() {
       welcomeModal.classList.add("hidden");
       if (state.autoTour) {
-        state.autoTour = false;
-        state.anim = null;
-        syncAutoTourBtns();
+        stopAutoTour();
         return;
       }
       state.autoTour = true;
       state.autoPauseT = 0;
       syncAutoTourBtns();
-      if (state.mode !== "walk") glideToWalkSpot(0, false);
+      if (state.mode !== "walk") glideToWalkSpot(0, false, { instant: true });
       else glideToWalkSpot(state.walkSpotIdx, false);
     }
 
@@ -2098,6 +2273,19 @@
         state.autoTour = false;
         syncAutoTourBtns();
       }
+      if (state.anim && (state.anim.type === "dissolve" || state.anim.type === "fade_in")) {
+        if (state.anim.type === "dissolve" && !state.anim.swapped) {
+          state.walkPos = [...state.anim.destPos];
+          state.walkYaw = state.anim.destYaw;
+          state.walkPitch = state.anim.destPitch;
+          updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+        }
+        state.anim = null;
+      }
+      tourVeil.style.opacity = "0";
+      storyProgFill.style.width = "0%";
+      state.targetWalkYaw = state.walkYaw;
+      state.targetWalkPitch = state.walkPitch;
     }
 
     function syncToggles() {
@@ -2590,28 +2778,96 @@
       if (state.anim) {
         state.anim.t += dt / state.anim.dur;
         const u = Math.min(1, state.anim.t);
-        const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const e = smootherstep(u);
         if (state.anim.type === "orbit") {
           state.yaw   = state.anim.from.yaw + shortestAngleDelta(state.anim.from.yaw, state.anim.to.yaw) * e;
           state.pitch = state.anim.from.pitch + (state.anim.to.pitch - state.anim.from.pitch) * e;
           state.dist  = state.anim.from.dist + (state.anim.to.dist - state.anim.from.dist) * e;
           for (let i = 0; i < 3; i++) state.target[i] = state.anim.from.target[i] + (state.anim.to.target[i] - state.anim.from.target[i]) * e;
           state.targetYaw = state.yaw; state.targetPitch = state.pitch; state.targetDist = state.dist; state.targetGoal = [...state.target];
+        } else if (state.anim.type === "walk_path") {
+          const sample = samplePath(state.anim.path, e);
+          state.walkPos = sample.pos;
+          // Exact deterministic look-ahead yaw blending: zero lag, zero snap at start or end!
+          let desiredYaw;
+          if (u < 0.28) {
+            const k = smootherstep(u / 0.28);
+            desiredYaw = state.anim.fromYaw + shortestAngleDelta(state.anim.fromYaw, sample.yaw) * k;
+          } else if (u < 0.62) {
+            desiredYaw = sample.yaw;
+          } else {
+            const k = smootherstep((u - 0.62) / 0.38);
+            desiredYaw = sample.yaw + shortestAngleDelta(sample.yaw, state.anim.toYaw) * k;
+          }
+          state.walkYaw = desiredYaw;
+          state.walkPitch = state.anim.fromPitch + (state.anim.toPitch - state.anim.fromPitch) * e;
+          state.targetWalkYaw = state.walkYaw; state.targetWalkPitch = state.walkPitch;
+          storyProgFill.style.width = "0%";
+        } else if (state.anim.type === "dissolve") {
+          // 0..0.38 smooth fade out -> swap room cleanly behind veil -> 0.38..0.56 brief readable hold -> 0.56..1.0 smooth fade in
+          if (u < 0.38) {
+            tourVeil.style.opacity = smootherstep(u / 0.38).toFixed(3);
+          } else if (u < 0.56) {
+            tourVeil.style.opacity = "1";
+            if (!state.anim.swapped) {
+              state.anim.swapped = true;
+              state.walkPos = [...state.anim.destPos];
+              state.walkYaw = state.anim.destYaw;
+              state.walkPitch = state.anim.destPitch;
+              state.targetWalkYaw = state.walkYaw;
+              state.targetWalkPitch = state.walkPitch;
+              updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+            }
+          } else {
+            if (!state.anim.swapped) {
+              state.anim.swapped = true;
+              state.walkPos = [...state.anim.destPos];
+              state.walkYaw = state.anim.destYaw;
+              state.walkPitch = state.anim.destPitch;
+              state.targetWalkYaw = state.walkYaw;
+              state.targetWalkPitch = state.walkPitch;
+              updateWalkHud(state.anim.destSpot, state.anim.destIdx);
+            }
+            tourVeil.style.opacity = (1 - smootherstep((u - 0.56) / 0.44)).toFixed(3);
+          }
+          storyProgFill.style.width = "0%";
+        } else if (state.anim.type === "fade_in") {
+          tourVeil.style.opacity = (1 - smootherstep(u)).toFixed(3);
+          storyProgFill.style.width = "0%";
         } else {
           for (let i = 0; i < 3; i++) state.walkPos[i] = state.anim.from.pos[i] + (state.anim.to.pos[i] - state.anim.from.pos[i]) * e;
           state.walkYaw   = state.anim.from.yaw + shortestAngleDelta(state.anim.from.yaw, state.anim.to.yaw) * e;
           state.walkPitch = state.anim.from.pitch + (state.anim.to.pitch - state.anim.from.pitch) * e;
           state.targetWalkYaw = state.walkYaw; state.targetWalkPitch = state.walkPitch;
         }
-        if (u >= 1) state.anim = null;
+        if (u >= 1) {
+          if (state.anim.type === "walk_path") {
+            state.walkYaw = state.anim.toYaw;
+            state.walkPitch = state.anim.toPitch;
+            state.targetWalkYaw = state.walkYaw;
+            state.targetWalkPitch = state.walkPitch;
+          }
+          if (state.anim.type === "dissolve" || state.anim.type === "fade_in") {
+            tourVeil.style.opacity = "0";
+          }
+          state.anim = null;
+          state.autoPauseT = 0;
+        }
       } else if (state.mode === "walk" && state.autoTour) {
-        // Gentle slow panoramic admire pause (3.6s so he has plenty of time to read the room description & look!)
+        // Calm, steady, single-direction real-estate gimbal sweep (zero jerky back-and-forth wobble!)
+        const curSpot = WALK_SPOTS[state.walkSpotIdx];
+        const pan = curSpot.pan || { yawFrom: curSpot.yaw - 0.25, yawTo: curSpot.yaw + 0.25, pitchFrom: curSpot.pitch, pitchTo: curSpot.pitch, dwell: 4.6 };
         state.autoPauseT += dt;
-        state.walkYaw = state.targetWalkYaw + Math.sin(state.autoPauseT * 0.9) * 0.30;
-        if (state.autoPauseT >= 3.6) {
+        const pU = Math.min(1, state.autoPauseT / pan.dwell);
+        const pE = smootherstep(pU);
+        state.walkYaw   = pan.yawFrom + shortestAngleDelta(pan.yawFrom, pan.yawTo) * pE;
+        state.walkPitch = pan.pitchFrom + (pan.pitchTo - pan.pitchFrom) * pE;
+        state.targetWalkYaw = state.walkYaw;
+        state.targetWalkPitch = state.walkPitch;
+        storyProgFill.style.width = (pU * 100).toFixed(1) + "%";
+        if (pU >= 1) {
           state.autoPauseT = 0;
           glideToWalkSpot((state.walkSpotIdx + 1) % WALK_SPOTS.length, false);
-          if (state.anim) state.anim.dur = Math.max(1.25, state.anim.dur * 1.9);
         }
       } else if (state.mode === "orbit") {
         const damp = 1 - Math.exp(-12 * dt);
@@ -2769,7 +3025,8 @@
 
       const curWalkLayer = getCurrentWalkLayer();
       for (const { spot, el } of walkSpotEls) {
-        if (state.mode !== "walk" || spot.layer !== curWalkLayer) { el.style.display = "none"; continue; }
+        // Hide floating floor target circles during Auto Tour & transitions so the view stays cinema-clean!
+        if (state.mode !== "walk" || state.autoTour || state.anim || spot.layer !== curWalkLayer) { el.style.display = "none"; continue; }
         const dist = Math.hypot(spot.pos[0] - state.walkPos[0], spot.pos[2] - state.walkPos[2]);
         if (dist < 3.4) { el.style.display = "none"; continue; }
         const clip = M4.transformVec4(mvp, [spot.pos[0], spot.pos[1] - 4.7, spot.pos[2], 1]);
